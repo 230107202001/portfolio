@@ -288,17 +288,19 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden) abandonInputs();else art?.resize();
 });
 window.addEventListener('blur',abandonInputs);
+function startupError(message) {
+  stage.dispatchEvent(new CustomEvent('atelier-error',{detail:message}));
+}
 canvas.addEventListener('webglcontextlost',e=>{
-  e.preventDefault();hand.stop();abandonInputs();$('startup').hidden=false;$('startup').textContent='图形上下文已暂停，正在恢复。';
+  e.preventDefault();hand.stop();abandonInputs();startupError('图形上下文已暂停，正在恢复。');
 });
 canvas.addEventListener('webglcontextrestored',()=>location.reload());
 try {
   art=createAtelier(canvas,interaction);
   loadSpecimen(species[0]);
-  $('startup').hidden=true;
-  stage.dataset.ready='true';
+  if (!canvas.getContext('webgl2').isContextLost()) stage.dataset.ready='true';
 } catch(error) {
   console.error(error);
-  $('startup').textContent='无法启动 3D 画布。请在启用硬件加速的新版 Safari 或 Chrome 中打开。';
+  startupError('无法启动立体画布。请在支持 WebGL 2 的浏览器中开启硬件加速后重试。');
   for(const button of [cameraButton,demoButton,$('mode-harvest'),$('mode-pigment'),$('save-print'),...document.querySelectorAll('.viewbar button')])button.disabled=true;
 }

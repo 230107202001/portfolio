@@ -154,7 +154,7 @@
   position: relative;
   width: var(--w);
   height: calc(var(--w) * 1.43);
-  background: url(postage.png) no-repeat var(--x) 50% / 320% auto;
+  background: url(../assets/light/postage.webp) no-repeat var(--x) 50% / 320% auto;
   filter: drop-shadow(1px 2px 1px #43290233);
 }
 

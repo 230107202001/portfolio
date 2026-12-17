@@ -12,7 +12,7 @@ function journal(p) {
       <div class="study-roll">
         <div class="study-intro">
           <div class="process-canvas">
-            <figure class="paper method-main"><img src="assets/${p.id}.webp" alt="${p.title}"> ${focusFrame}</figure>
+            <figure class="paper method-main"><img src="${previews[p.id]}" data-cover="${p.id}" alt="${p.title}"> ${focusFrame}</figure>
             <svg class="notes-arrow" viewBox="0 0 160 115" aria-hidden="true"><path d="M153 20Q82 6 11 95L36 89M11 95L16 69"/></svg>
             ${p.studies
               .slice(0, 2)

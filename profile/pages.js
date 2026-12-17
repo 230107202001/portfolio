@@ -113,9 +113,9 @@ function experience() {
         </div>
         <div class="slides">
 <div class="lab">个人作品<svg viewBox="0 0 80 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 1Q31 33 76 7M58 4L76 6L68 21"/></svg></div>
-<a href="#camellia" class="art-project noise paperedge" style="--turn:-3.7deg"><i class="adhesive"></i><img alt="" src="assets/camellia.webp"><span class="caption"><i>10 月</i>拈花成画</span></a>
-<a href="#skull" class="art-project noise paperedge" style="--turn:2deg"><i class="adhesive"></i><img alt="" src="assets/skull.webp"><span class="caption"><i>11 月</i>骨镜</span></a>
-<a href="#swallow" class="art-project noise paperedge" style="--turn:-2deg"><i class="adhesive"></i><img alt="" src="assets/swallow.webp"><span class="caption"><i>12 月</i>春庭之外</span></a>
+<a href="#camellia" class="art-project noise paperedge" style="--turn:-3.7deg"><i class="adhesive"></i><img alt="" src="assets/light/camellia.webp"><span class="caption"><i>10 月</i>拈花成画</span></a>
+<a href="#skull" class="art-project noise paperedge" style="--turn:2deg"><i class="adhesive"></i><img alt="" src="assets/light/skull.webp"><span class="caption"><i>11 月</i>骨镜</span></a>
+<a href="#swallow" class="art-project noise paperedge" style="--turn:-2deg"><i class="adhesive"></i><img alt="" src="assets/light/swallow.webp"><span class="caption"><i>12 月</i>春庭之外</span></a>
 </div>
 </section>`;
 }

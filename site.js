@@ -55,12 +55,6 @@ const focusFrame =
     .join('') +
   icon('cursor') +
   '</span>';
-function clip(p, detail = false) {
-  const compact = p.id === 'swallow' && (mobile.matches || navigator.connection?.saveData);
-  const suffix = detail ? (compact ? '-full' : '-hd') : '';
-  return `<video muted loop playsinline preload="none" aria-label="${p.title}${detail ? '作品展示' : '动态封面'}"
-    poster="assets/${p.id}.webp?v=2" data-src="assets/${p.id}${suffix}.mp4?v=2"></video>`;
-}
 const state = {
   x: 0,
   y: 0,
@@ -79,7 +73,7 @@ $('#cards').innerHTML = featured
     (p, i) => `
   <div class="card-wrap" data-key="${p.id}">
     <a class="card paper" href="#${p.id}" aria-label="打开${p.title}">
-      <span class="visual">${clip(p)}<img src="assets/${p.studies[i === 2 ? 1 : 0][0]}.webp" alt=""></span>
+      <span class="visual">${clip(p)}<img data-study-src="assets/${p.studies[i === 2 ? 1 : 0][0]}.webp" alt=""></span>
       <span class="label">${filmLabel(i)}</span>
       ${i === 0 ? '<span class="tape"></span>' : ''}${focusFrame}
     </a>
@@ -99,51 +93,6 @@ cards.forEach((card, i) => {
   });
   card.addEventListener('focusin', () => select(i));
 });
-function syncMedia() {
-  document.body.classList.toggle('paused', state.paused);
-  all('video').forEach((el) => {
-    if (
-      state.paused ||
-      document.hidden ||
-      el.closest('[hidden]') ||
-      viewer.open ||
-      (home.contains(el) && (!boardVisible() || state.process)) ||
-      !onScreen.has(el)
-    ) {
-      el.pause();
-    } else {
-      if (!el.hasAttribute('src')) el.src = el.dataset.src;
-      el.muted = true;
-      if (el.paused)
-        el.play().catch((err) => {
-          if (err.name === 'NotAllowedError' && el.isConnected && !state.paused) {
-            state.paused = true;
-            syncMedia();
-          }
-        });
-    }
-  });
-  all('[data-action=motion]').forEach((btn) => {
-    btn.innerHTML = icon(state.paused ? 'play' : 'pause');
-    btn.title = btn.ariaLabel = state.paused ? '播放动画' : '暂停动画';
-  });
-}
-const onScreen = new Set();
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((e) => (e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target)));
-  syncMedia();
-});
-function watchVideos() {
-  observer.disconnect();
-  onScreen.clear();
-  all('video').forEach((el) => observer.observe(el));
-  syncMedia();
-}
-document.addEventListener('visibilitychange', syncMedia);
-reduce.addEventListener('change', () => {
-  state.paused = reduce.matches;
-  syncMedia();
-});
 function showProcess(value) {
   state.process = value;
   home.classList.toggle('process-mode', value);
@@ -152,6 +101,8 @@ function showProcess(value) {
   );
   cards.forEach((c, i) => {
     const p = featured[i];
+    const still = $('[data-study-src]', c);
+    if (value && !still.src) still.src = still.dataset.studySrc;
     $('.card', c).href = '#' + p.id + (value ? '/process' : '');
     $('.label', c).innerHTML = value
       ? '<small>' + num(i) + '</small>' + p.subtitle + icon('ne')
@@ -352,8 +303,8 @@ document.addEventListener('click', (e) => {
       location.hash = 'index';
       break;
     case 'motion':
-      state.paused = !state.paused;
-      syncMedia();
+      state.paused = !state.paused && !players.every(player => player.needsPlay());
+      syncMedia(!state.paused);
       break;
   }
 });
@@ -392,9 +343,7 @@ function detail(p, isProcess) {
         ${
           isProcess
             ? journal(p)
-            : `<div class="screen ${p.id}">${clip(p, true)}
-          ${p.id === 'skull' ? '<div class="scanner" aria-hidden="true"><canvas></canvas></div>' : ''}
-          </div>`
+            : p.id === 'skull' ? atlasMarkup() : `<div class="screen ${p.id}">${clip(p, true)}</div>`
         }
       </div>
       <footer class="project-foot">
@@ -420,15 +369,15 @@ function info(id) {
       .map(
         (p) => `<a class="index-link" href="#${p.id}">
       <small>${num(projects.indexOf(p))}</small>
-      <img src="assets/${p.id}.webp" alt="">
+      <img src="${previews[p.id]}" data-cover="${p.id}" alt="">
       <div><h2>${p.title}</h2><p>${p.category}</p></div>${icon('ne')}
     </a>`,
       )
       .join('');
   }
   if (id === 'credits') {
-    html = `<div class="copy small"><h2>骨镜与手骨研究图</h2>
-    <p>原始模型来自 <a href="https://lifesciencedb.jp/bp3d/"${external}>BodyParts3D © DBCLS</a>，经 <a href="https://github.com/DZLimited/X-Ray-Mirror"${external}>DZLimited / X-Ray-Mirror</a> 和 <a href="${gh}/skull-mirror"${external}>Skull Mirror</a> 整理。颅骨展示重新制作了透视着色与镜头，手骨线稿调整了姿态、描边与排线。相关模型改编图像与视频采用 <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/"${external}>CC BY-SA 2.1 JP</a> 许可。</p>
+    html = `<div class="copy small"><h2>骨镜与解剖图层</h2>
+    <p>原始模型来自 <a href="https://lifesciencedb.jp/bp3d/"${external}>BodyParts3D © DBCLS</a>，经 <a href="https://github.com/DZLimited/X-Ray-Mirror"${external}>DZLimited / X-Ray-Mirror</a> 和 <a href="${gh}/skull-mirror"${external}>Skull Mirror</a> 整理。颅骨与下颌网格经压缩，用于三维旋转与开合演示。颅骨、脑组织与手骨图重新调整了姿态、透视着色和镜头。改编模型、图像与视频采用 <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/"${external}>CC BY-SA 2.1 JP</a> 许可。</p>
     <h2>拈花成画与春庭之外</h2><p>山茶与线稿由作品集版本的三维花瓣模型生成。《春庭之外》首页封面按原速节选，详情保留完整短片。蓝色纸燕和场景分镜来自原项目，米色折纸燕为画布装饰模型。</p>
     <h2>字体</h2><p>Noto Serif SC · LXGW WenKai Mono TC · Bodoni Moda · Anton。字体随附 SIL Open Font License。</p></div>`;
   }
@@ -437,30 +386,12 @@ function info(id) {
 // Keep project journeys on the desk, but reserve the drawing tools for Works.
 const profileRoutes = new Set(['experience', 'about', 'contact']);
 let activeProfile = null;
-let profileModule;
+let paperMounted = false;
+let leaveAtlas;
 function openProfile(key) {
-  if (activeProfile === key) return;
+  if (key === activeProfile) return;
   activeProfile = key;
-  if (profileModule) {
-    profileModule.showProfile(key);
-    return;
-  }
-  if (key) {
-    import('./profile/pages.js?v=3').then((module) => {
-      if (profileModule) return;
-      profileModule = module;
-      module.showProfile(activeProfile);
-    }).catch(() => {
-      if (!activeProfile) return;
-      const panel = $('#concept');
-      panel.hidden = false;
-      panel.innerHTML = '<p class="profile-error">页面载入失败，<a href="">重新加载</a> 或 <a href="#works">返回作品</a></p>';
-      panel.querySelector('a').href = location.href;
-      panel.querySelector('a').onclick = () => location.reload();
-    });
-  } else {
-    $('#concept').hidden = true;
-  }
+  showProfile(key);
 }
 function route() {
   const [key, mode] = location.hash.slice(1).split('/');
@@ -471,12 +402,9 @@ function route() {
   const onPaper = atHome || !!profile;
   leaveJournal?.();
   leaveJournal = null;
-  const oldClip = $('.screen video');
-  if (oldClip) {
-    oldClip.pause();
-    oldClip.removeAttribute('src');
-    oldClip.load();
-  }
+  leaveAtlas?.();
+  leaveAtlas = null;
+  releaseMedia();
   if (viewer.open) closeStudy(false);
   if (page.contains(viewer)) document.body.append(viewer);
   if (wasHome && !atHome) {
@@ -487,6 +415,10 @@ function route() {
   home.hidden = !onPaper;
   home.classList.toggle('show-profile', !!profile);
   openProfile(profile);
+  if (onPaper && !paperMounted && window.self === window.top) {
+    paperMounted = true;
+    mountHome().catch(error => console.warn('画布装饰加载失败', error));
+  }
   page.hidden = onPaper;
   document.body.classList.toggle('reading', !onPaper);
   all('.mast nav a').forEach((a) =>
@@ -513,9 +445,8 @@ function route() {
     page.focus({ preventScroll: true });
   }
   controls(page);
-  const film = $('.screen.swallow video');
-  if (film) watchQuality(film);
-  if ($('.scanner')) initLens();
+  if ($('.atlas')) leaveAtlas = mountAtlas($('.atlas'));
+  all('[data-cover]', page).forEach(el => upgradeImage(el, 'assets/light/' + el.dataset.cover + '.webp'));
   if ($('.study-scroll')) leaveJournal = initJournal(p);
   watchVideos();
 }
@@ -603,56 +534,9 @@ document.addEventListener('keydown', (e) => {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 window.addEventListener('hashchange', route);
 window.addEventListener('pageshow', syncMedia);
+new MutationObserver(syncMedia).observe(home, { attributes: true, attributeFilter: ['class'] });
 route();
 
-// The old experiments run their own canvas in an iframe.
-if (window.self === window.top) {
-  import('./garden/home.js').then(({ mountHome }) => mountHome())
-    .catch((error) => console.warn('无法加载手绘画布', error));
-}
-
-// Keep the magnifier sampling the same decoded frame, including when playback is paused.
-function initLens() {
-  const screen = $('.screen.skull'),
-    video = $('video', screen),
-    ring = $('.scanner', screen);
-  const canvas = $('canvas', ring),
-    ctx = canvas.getContext('2d');
-  canvas.width = canvas.height = 400;
-  let u = 0.57,
-    v = 0.41;
-  function draw() {
-    if (video.readyState < 2) return;
-    const w = screen.clientWidth,
-      h = screen.clientHeight;
-    const ratio = Math.min(w / video.videoWidth, h / video.videoHeight);
-    const x = video.videoWidth / 2 + ((u - 0.5) * w) / ratio;
-    const y = video.videoHeight / 2 + ((v - 0.5) * h) / ratio;
-    const side = ring.clientWidth / (ratio * 1.28);
-    ctx.clearRect(0, 0, 400, 400);
-    ctx.drawImage(video, x - side / 2, y - side / 2, side, side, 0, 0, 400, 400);
-  }
-  function render() {
-    if (!screen.isConnected) return;
-    draw();
-    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(render);
-  }
-  function move(x, y) {
-    u = x;
-    v = y;
-    ring.style.left = u * 100 + '%';
-    ring.style.top = v * 100 + '%';
-    draw();
-  }
-  screen.addEventListener('pointermove', (e) => {
-    const r = screen.getBoundingClientRect();
-    move((e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height);
-  });
-  screen.addEventListener('pointerleave', () => move(0.57, 0.41));
-  video.addEventListener('loadeddata', draw);
-  if (!video.requestVideoFrameCallback) video.addEventListener('timeupdate', draw);
-  render();
-}
 function initStudies(board, getZoom) {
   let drag = null,
     suppress = false;
@@ -706,32 +590,4 @@ function initStudies(board, getZoom) {
     },
     true,
   );
-}
-
-// Keep the original cut and playback position if 4K decoding struggles.
-function watchQuality(video) {
-  if (!video.dataset.src.includes('swallow-hd')) return;
-  let checkpoint;
-  function fallback() {
-    if (!video.isConnected) return;
-    video.removeEventListener('timeupdate', sample);
-    video.removeEventListener('error', fallback);
-    const at = video.currentTime;
-    video.dataset.src = 'assets/swallow-full.mp4?v=2';
-    video.src = video.dataset.src;
-    video.currentTime = at;
-    syncMedia();
-  }
-  function sample() {
-    if (video.paused || document.hidden) return;
-    const q = video.getVideoPlaybackQuality();
-    if (q.totalVideoFrames < 60) return;
-    checkpoint ??= q;
-    const elapsed = q.totalVideoFrames - checkpoint.totalVideoFrames;
-    if (elapsed < 150) return;
-    if ((q.droppedVideoFrames - checkpoint.droppedVideoFrames) / elapsed > 0.08) fallback();
-    checkpoint = q;
-  }
-  video.addEventListener('error', fallback);
-  if (video.getVideoPlaybackQuality) video.addEventListener('timeupdate', sample);
 }

@@ -352,7 +352,7 @@
 }
 .charcoal.skull,
 .charcoal.garden {
-  background-image: url(field-studies.png);
+  background-image: url(../assets/light/field-studies.webp);
   background-size: 200% 100%;
 }
 .charcoal.skull {

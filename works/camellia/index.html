@@ -6,10 +6,45 @@
   <meta name="theme-color" content="#f8f5ed">
   <title>拈花成画 · 互动花谱</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='5' fill='%23a43724'/%3E%3Ctext x='7' y='29' fill='ivory' font-size='27'%3E花%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" href="./style.css?v=2" as="style">
   <script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+  <link rel="modulepreload" href="./app.js?v=2">
+  <link rel="modulepreload" href="./vendor/three/three.module.min.js">
+  <link rel="modulepreload" href="./vendor/three/three.core.min.js">
+  <link rel="modulepreload" href="./vendor/three/RoomEnvironment.js">
+  <link rel="modulepreload" href="./atelier.js">
+  <link rel="modulepreload" href="./hand.js">
+  <link rel="modulepreload" href="./skeleton.js">
+  <link rel="modulepreload" href="./print.js">
+  <link rel="modulepreload" href="./species.js">
+  <link rel="modulepreload" href="./flower.js">
+  <link rel="modulepreload" href="./veins.js">
+  <link rel="modulepreload" href="./pigment.js">
+  <link rel="modulepreload" href="./harvest.js">
+  <!-- The opening plate must also work while the stylesheet is in transit. -->
+  <style>
+    body[data-opening] { margin:0; overflow:hidden; visibility:hidden }
+    #startup {
+      position:fixed; inset:0; z-index:10; visibility:visible; display:flex;
+      align-items:center; justify-content:center; gap:3vw; box-sizing:border-box;
+      padding:6vw; background:#f8f6ef; color:#292820; font:15px/1.7 system-ui,sans-serif;
+    }
+    #startup[hidden], #startup [hidden] { display:none }
+    #startup img { width:61vw; max-height:85vh; object-fit:contain }
+    #startup .label { width:24vw; max-width:450px }
+    #startup strong { display:block; font:600 clamp(35px,4.7vw,92px)/1.22 "Songti SC",serif }
+    #startup i { display:block; margin:6px 0 32px; color:#645e4d; font:italic 1.35em Georgia,serif }
+    #startup span { display:block; margin:0 0 20px; color:#7e3928; letter-spacing:.16em }
+    #startup p { margin:0 0 12px; color:#605a4b }
+    #startup a, #startup button { font:inherit; color:#923924; text-underline-offset:4px }
+    #startup button { padding:5px 14px; border:1px solid; background:none; margin:0 16px 0 0; cursor:pointer }
+    @media(max-width:800px) {
+      #startup { flex-direction:column-reverse }
+      #startup img, #startup .label { width:86vw; max-height:44vh }
+    }
+  </style>
 </head>
-<body>
+<body data-opening>
   <header class="mast">
     <div class="brand"><span class="seal" aria-hidden="true">花</span><strong>拈花成画</strong></div>
     <nav aria-label="展览"><button id="save-print" class="navbtn" data-icon="download">存花笺</button><button id="library-btn" class="navbtn" data-icon="book">花谱</button><button id="help-btn" class="navbtn" data-icon="info">操作指南</button></nav>
@@ -51,7 +86,17 @@
         <button class="iconbtn" id="rotate" data-icon="orbit" title="缓慢旋转" aria-label="缓慢旋转" aria-pressed="false"></button>
         <button class="iconbtn" id="home" data-icon="home" title="复位视角" aria-label="复位视角"></button>
       </div>
-      <p id="startup" role="status">正在展开花谱…</p>
+      <div id="startup">
+        <div class="label">
+          <span>拈花成画</span>
+          <strong>朱砂山茶</strong>
+          <i lang="la">Camellia japonica</i>
+          <p id="progress" role="status">正在展开立体花谱…</p>
+          <button id="retry" hidden>重新加载</button>
+          <a href="../../#camellia">返回作品集</a>
+        </div>
+        <img id="plate" alt="朱砂山茶的花瓣与枝叶" src="data:image/webp;base64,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">
+      </div>
     </section>
     <footer class="legend">
       <span class="legend-heading" id="mode-caption">鼠标 / 触控</span>
@@ -74,7 +119,58 @@
     <h3>鼠标、触控与键盘</h3><p>直接拖动花瓣即可体验两种玩法。拖动留白转动，滚动或点 ＋ / − 缩放。聚焦画布后可用方向键转动，空格演示，Home 复位。</p>
     <p class="privacy">相机画面和手势识别都在本机处理。可随时点击「关闭相机」。</p>
   </div></dialog>
-  <noscript>请开启 JavaScript 以观看立体花卉。</noscript>
-  <script type="module" src="./app.js"></script>
+  <noscript><style>#progress{display:none}</style><p style="visibility:visible;position:fixed;top:0;z-index:11">请开启 JavaScript 以观看立体花卉。</p></noscript>
+  <script>
+    (() => {
+      const stage = document.getElementById('stage');
+      const opening = document.getElementById('startup');
+      const progress = document.getElementById('progress');
+      const retry = document.getElementById('retry');
+      // Keep the embedded plate intact even if the larger image stalls mid-download.
+      const photo = new Image();
+      photo.src = '../../assets/light/camellia.webp';
+      photo.decode().then(() => {
+        const plate = document.getElementById('plate');
+        photo.id = plate.id;
+        photo.alt = plate.alt;
+        plate.replaceWith(photo);
+      }).catch(() => {});
+
+      const slow = setTimeout(() => {
+        progress.textContent = '立体花谱仍在载入，可以继续等待或重试。';
+        retry.hidden = false;
+      }, 12000);
+      retry.onclick = () => location.reload();
+      function unavailable(message) {
+        clearTimeout(slow);
+        delete stage.dataset.ready;
+        document.body.setAttribute('data-opening', '');
+        opening.hidden = false;
+        progress.textContent = message;
+        retry.hidden = false;
+      }
+      stage.addEventListener('atelier-error', event => unavailable(event.detail));
+      const styles = document.createElement('link');
+      styles.rel = 'stylesheet';
+      styles.href = './style.css?v=2';
+      styles.onerror = () => unavailable('花谱样式未能载入，请检查网络后重试。');
+      styles.onload = async () => {
+        try {
+          await import('./app.js?v=2');
+          // loadSpecimen renders the flower to the canvas before exporting its thumbnail.
+          requestAnimationFrame(() => {
+            if (!stage.dataset.ready) return;
+            clearTimeout(slow);
+            opening.hidden = true;
+            document.body.removeAttribute('data-opening');
+          });
+        } catch (error) {
+          console.warn('花谱载入失败', error);
+          unavailable('花谱未能载入，请检查网络后重试。');
+        }
+      };
+      document.head.append(styles);
+    })();
+  </script>
 </body>
 </html>

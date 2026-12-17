@@ -6,7 +6,7 @@ const projects = [
     english: 'Camellia in Bloom',
     category: '手势交互  /  3D 花笺',
     repo: 'nianhua-chenghua',
-    url: 'works/camellia/index.html',
+    url: 'works/camellia/index.html?v=2',
     action: '体验摘瓣',
     date: '2026.10',
     description: '用指尖拈起一片山茶，放入青瓷盘。也可以轻轻牵出一缕朱砂，松开，看颜色回到花瓣里。',
@@ -63,7 +63,7 @@ const projects = [
     repo: 'skull-mirror',
     action: '打开骨镜',
     date: '2026.11',
-    description: '张开手掌，让透视镜跟随掌心移动。在头部与手部之间切换，观察骨骼和组织的空间关系。',
+    description: '沿着眼眶、颧弓一路看到下颌。把透视镜移到额骨上，脑回便显露出来。打开骨镜后，还能用手掌控制镜片。',
     note: '跟随掌心移动的透视镜',
     subtitle: '颅骨结构 · 三角网格',
     studies: [

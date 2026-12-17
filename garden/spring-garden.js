@@ -421,7 +421,7 @@ export async function mountGarden(layer) {
   const win = doc.defaultView;
   const home = doc.getElementById('home');
   const flowers = new win.Image();
-  flowers.src = new URL('spring-flowers.png', import.meta.url).href;
+  flowers.src = 'assets/light/spring-flowers.webp';
   await flowers.decode();
   const root = doc.createElement('div');
   root.className = 'spring-garden';

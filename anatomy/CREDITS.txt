@@ -1,0 +1,19 @@
+骨镜 · 交互模型与解剖图
+
+BodyParts3D, © The Database Center for Life Science (DBCLS).
+https://lifesciencedb.jp/bp3d/
+https://doi.org/10.1093/nar/gkn613
+
+DZLimited / X-Ray-Mirror 整理了头部和手部网格及关节定位。
+https://github.com/DZLimited/X-Ray-Mirror#credits-and-licences
+
+Skull Mirror 对齐头部网格，并将颅骨、下颌与牙齿组合成可分别运动的两部分。
+https://github.com/230107202001/skull-mirror
+
+作品集中的 skull.bin 从 Skull Mirror 的 skull.glb 导出，量化了坐标和法线，
+保留原有的网格拓扑与下颌转轴。skull.webp、brain.webp 和 hand.webp 使用
+项目中的解剖模型重新摆姿、着色和渲染。上述模型和图片均采用原数据的许可。
+
+Creative Commons Attribution-ShareAlike 2.1 Japan (CC BY-SA 2.1 JP)
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+https://creativecommons.org/licenses/by-sa/2.1/jp/legalcode
