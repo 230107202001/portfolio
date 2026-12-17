@@ -446,7 +446,7 @@ function openProfile(key) {
     return;
   }
   if (key) {
-    import('./profile/pages.js?v=2').then((module) => {
+    import('./profile/pages.js?v=3').then((module) => {
       if (profileModule) return;
       profileModule = module;
       module.showProfile(activeProfile);
