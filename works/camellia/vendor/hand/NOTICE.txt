@@ -1,0 +1,15 @@
+MediaPipe Tasks Vision for JavaScript
+Copyright The MediaPipe Authors. Licensed under Apache License 2.0 (LICENSE.txt).
+Package: @mediapipe/tasks-vision 0.10.22-rc.20250304
+Bundled files: vision_bundle.mjs and wasm/* (SIMD and non-SIMD loaders/binaries).
+Package source: https://registry.npmjs.org/@mediapipe/tasks-vision/-/tasks-vision-0.10.22-rc.20250304.tgz
+Source repository: https://github.com/google-ai-edge/mediapipe
+
+MediaPipe Hand Landmarker (full, FP16, version 1)
+Author: Google / MediaPipe. Licensed under Apache License 2.0 (LICENSE.txt).
+Bundled file: hand_landmarker.task
+Model card: https://huggingface.co/litert-community/MediaPipe-HandLandmarker-Full
+Original weights: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+SHA-256: fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1
+
+runtime.js and worker.js are the application's local integration code.

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#fbfaf6" />
+    <meta
+      name="description"
+      content="拈花成画、骨镜、春庭之外。三件交互与影像作品，和它们的制作手记。"
+    />
+    <title>精选作品 · Q. Portfolio</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ctext y='32' font-family='serif' font-size='38' font-style='italic'%3EQ%3C/text%3E%3Ccircle r='4' cx='34' cy='30' fill='blue'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" href="assets/fonts/song.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="journal.css?v=6" />
+    <link rel="stylesheet" href="garden/home.css" />
+    <link rel="stylesheet" href="profile/pages.css" />
+    <link rel="modulepreload" href="garden/home.js" />
+    <script defer src="projects.js?v=4"></script>
+    <script defer src="journal.js?v=4"></script>
+    <script defer src="site.js?v=6"></script>
+  </head>
+  <body>
+    <header class="mast">
+      <a class="wordmark" href="#works" aria-label="作品集首页"
+        ><b>Q.</b><span>PORTFOLIO <i>/</i> 2026</span></a
+      >
+      <nav aria-label="主导航">
+        <a href="#works" aria-current="page">作品</a>
+        <a href="#experience">经历</a>
+        <a href="#about">关于</a>
+        <a href="#contact">联系 <i data-icon="ne"></i></a>
+      </nav>
+    </header>
+    <main id="home">
+      <div id="concept" hidden></div>
+      <section id="viewport" aria-label="作品画布">
+        <div id="world">
+          <div class="island">
+            <h1>
+              精选作品<svg viewBox="0 0 165 29" aria-hidden="true">
+                <path d="M5 17 Q43 5 119 4 Q70 10 26 24 Q83 13 159 13 M82 18 Q120 13 154 13" />
+              </svg>
+            </h1>
+            <p lang="en">SELECTED WORKS</p>
+            <div class="switch" role="group" aria-label="切换展示内容">
+              <button data-view="film" aria-pressed="true">作品</button>
+              <button data-view="process" aria-pressed="false">创作过程</button>
+            </div>
+          </div>
+          <div class="bird" aria-hidden="true">
+            <svg viewBox="0 0 420 150">
+              <path d="M140 83C245 182 358 92 311 73C270 57 280 151 408 9" />
+            </svg>
+            <img src="assets/swallow-a.webp" alt="" />
+          </div>
+          <div class="scribble first-note" aria-hidden="true">
+            花瓣细脉<br />与朱砂
+            <svg viewBox="0 0 120 80"><path d="M110 10 Q79 7 55 30 T6 69 M14 55L5 70L24 71" /></svg>
+          </div>
+          <div id="cards"></div>
+          <div class="scribble last-note" aria-hidden="true">
+            纸燕低飞<br />过双桥
+            <svg viewBox="0 0 140 112">
+              <path d="M87 44Q105 19 132 15 M119 10L134 15L125 28M16 103Q52 96 93 101" />
+            </svg>
+          </div>
+          <span class="petal" aria-hidden="true"></span>
+          <div class="studies" aria-label="制作手记">
+            <a class="sketch" href="#camellia/process" aria-label="查看山茶花的制作过程">
+              <span class="binding"></span><b>山茶花 研究</b>
+              <img src="assets/study.webp" alt="山茶模型线稿" />
+              <i>花瓣弧度</i><em>叶脉<br />走向</em>
+              <svg viewBox="0 0 300 290" aria-hidden="true">
+                <path
+                  d="M43 42l94 -6M46 44l66-4M183 78Q190 52 222 52M180 67l3 12 12-8M76 222Q102 215 110 185M102 193l8-10 3 13"
+                />
+              </svg>
+            </a>
+            <div class="swatch" aria-hidden="true"><i></i><i></i><i></i></div>
+            <a class="hand-study" href="#skull/process" aria-label="查看骨镜的制作过程">
+              <img src="assets/hand.webp" alt="手部骨骼模型线稿" />
+              <span>骨骼结构<br />（手部）</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <aside class="canvas-controls" aria-label="画布工具">
+        <div class="tools zoom">
+          <button data-action="out" data-icon="minus" aria-label="缩小"></button>
+          <button data-action="reset" id="percent" aria-label="还原画布缩放">60%</button>
+          <button data-action="in" data-icon="plus" aria-label="放大"></button>
+          <button data-action="fit" data-icon="fit" aria-label="恢复布局并适应窗口"></button>
+        </div>
+        <div class="tools modes">
+          <button
+            data-action="pointer"
+            data-icon="cursor"
+            aria-label="选择或拖动作品"
+            aria-pressed="true"
+          ></button>
+          <button data-action="pan" data-icon="hand" aria-label="平移画布" aria-pressed="false"></button>
+          <button data-action="index" data-icon="grid" aria-label="作品索引"></button>
+          <button data-action="motion" data-icon="pause" aria-label="暂停动画"></button>
+        </div>
+        <button class="map" data-action="map" aria-label="小地图，点击定位画布">
+          <span></span><span></span><span></span><span></span><i></i><b></b>
+        </button>
+      </aside>
+    </main>
+    <main id="page" hidden></main>
+    <dialog id="viewer" aria-label="创作手记大图">
+      <div class="viewer-head">
+        <div class="viewer-pager" role="group" aria-label="翻看手记">
+          <button data-step="-1" data-icon="left" aria-label="上一张手记"></button>
+          <span class="viewer-count"></span>
+          <button data-step="1" data-icon="right" aria-label="下一张手记"></button>
+        </div>
+        <button class="close" data-icon="close" aria-label="关闭大图" autofocus></button>
+      </div>
+      <figure>
+        <img alt="" />
+        <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+      </figure>
+    </dialog>
+    <noscript
+      >请启用 JavaScript 浏览作品。<a href="https://github.com/230107202001">访问 GitHub</a></noscript
+    >
+  </body>
+</html>

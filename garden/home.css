@@ -1,0 +1,1224 @@
+/* Full-window sketch layer. */
+#viewport > .ink-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.ink-sheet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+#viewport.dragging .ink-sheet {
+  cursor: grabbing;
+}
+.ink-kit {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  translate: 0 -50%;
+  transform-origin: left center;
+  width: 206px;
+  user-select: none;
+  pointer-events: none;
+}
+.ink-kit button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+}
+.ink-caption {
+  margin: 0 0 32px 38px;
+  font:
+    20px/1.33 'Kaiti SC',
+    STKaiti,
+    KaiTi,
+    serif;
+  transform: rotate(-6deg);
+  display: inline-block;
+  letter-spacing: 0.06em;
+  color: #302e27;
+}
+.ink-caption svg {
+  width: 100%;
+  height: 9px;
+  display: block;
+  margin-top: -2px;
+  color: var(--blue, #1343e3);
+}
+.ink-hint {
+  font:
+    13px/1.65 'PingFang SC',
+    sans-serif;
+  color: #6b6861;
+  letter-spacing: 0.05em;
+  margin: 9px 0 0 26px;
+}
+.ink-pencil {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 212px;
+  height: 38px;
+  margin: 0 0 1px -34px;
+  transform: translateX(var(--dx)) rotate(var(--tilt));
+  transform-origin: center right;
+  transition: transform 0.31s cubic-bezier(0.22, 0.73, 0.12, 1.3);
+  filter: drop-shadow(0 2px 1px #31271040) drop-shadow(1px 4px 3px #43210e25);
+}
+.ink-pencil[aria-pressed='true'],
+.ink-pencil:hover,
+.ink-pencil:focus-visible {
+  transform: translateX(30px) rotate(var(--tilt));
+  filter: drop-shadow(0 2px 1px #31271040) drop-shadow(1px 7px 5px #43210e35);
+}
+.ink-stick {
+  display: block;
+  box-sizing: border-box;
+  flex: 0 0 168px;
+  height: 21px;
+  padding-left: 42px;
+  pointer-events: none;
+  color: #ffebad;
+  font:
+    600 9px/21px Georgia,
+    serif;
+  letter-spacing: 1.15px;
+  text-shadow: 0 1px #3c1c0a60;
+  background:
+    linear-gradient(
+      to bottom,
+      var(--low),
+      var(--hi) 7%,
+      var(--ink) 23%,
+      var(--hi) 26%,
+      var(--ink) 31% 62%,
+      var(--low) 65% 86%,
+      #140b097a 100%
+    ),
+    var(--low);
+}
+.ink-stick b {
+  font:
+    italic bold 13px/1 Georgia,
+    serif;
+}
+.ink-wood {
+  position: relative;
+  margin-left: -7px;
+  display: block;
+  width: 50px;
+  height: 21px;
+  clip-path: polygon(
+    0 0,
+    78% 36%,
+    97% 46%,
+    99% 51%,
+    96% 55%,
+    71% 68%,
+    0 100%,
+    8% 82%,
+    11% 71%,
+    9% 66%,
+    0 62%,
+    7% 58%,
+    12% 51%,
+    11% 38%,
+    6% 31%,
+    0 25%,
+    7% 21%,
+    10% 12%
+  );
+  background:
+    repeating-linear-gradient(
+      -5deg,
+      #6a390c09 0px,
+      #51300813 1px,
+      transparent 1.6px,
+      transparent 2.1px
+    ),
+    linear-gradient(
+      174deg,
+      #b4763d,
+      #f2c289 19%,
+      #fedbb1 25%,
+      #f2c796 50%,
+      #be814a 54%,
+      #d99d63 69%,
+      #84522a 97%
+    );
+}
+.ink-wood:after {
+  content: '';
+  position: absolute;
+  left: 72%;
+  right: 0;
+  inset-block: 0;
+  background: linear-gradient(var(--hi) 23%, var(--ink) 41%, var(--low) 58%);
+}
+.ink-functions {
+  margin: 25px 0 0 21px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ink-functions button {
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  color: #403d37;
+  border-radius: 6px;
+}
+.ink-functions button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.ink-functions button:enabled:hover,
+.ink-functions button[aria-pressed='true'] {
+  background: #1244ed12;
+  color: #003ef4;
+}
+.ink-functions svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ink-functions .ink-rubber {
+  width: 59px;
+  padding: 0;
+}
+.ink-rubber span {
+  display: block;
+  pointer-events: none;
+  width: 49px;
+  height: 23px;
+  border-radius: 4px;
+  margin: auto;
+  transform: rotate(8deg) skewX(-8deg);
+  box-shadow:
+    1px 2px #d6b6a3,
+    1px 4px 3px #33211d38,
+    inset 0 1px 2px #fff8;
+  background:
+    linear-gradient(#fff6, transparent 25%, transparent 80%, #372b201c),
+    linear-gradient(to right, #ffad92, #ec957b 35%, #e1dfd0 36%, #faf9f3 42%, #eceadf 95%, #dbd5c6);
+  color: #494943;
+  font:
+    italic 700 12px/21px Georgia,
+    serif;
+  text-align: right;
+  padding-right: 10px;
+  box-sizing: border-box;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-pencil {
+    transition: none;
+  }
+}
+
+/* The beds stay on the edges of the desk, below the moving board and its ink. */
+.spring-garden {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 0.38s ease;
+}
+.spring-garden[data-still] * {
+  animation-play-state: paused !important;
+}
+.reading-plates .spring-garden {
+  opacity: 0;
+}
+.spring-garden > div {
+  position: absolute;
+}
+.spring-garden canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.garden-visitor {
+  position: absolute;
+  width: 14%;
+  height: 24%;
+  left: 75%;
+  top: 4%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spring-garden {
+    transition: none;
+  }
+}
+
+/* Loose studies occupy the blank space below the mode switch. The cards keep their original coordinates. */
+.with-plates .last-note {
+  display: none;
+}
+.with-plates .studies {
+  left: 53px;
+  bottom: 10px;
+  width: 938px;
+  height: 305px;
+  z-index: 1;
+  pointer-events: none;
+}
+.with-plates .loose-page {
+  position: absolute;
+  display: block;
+  pointer-events: auto;
+  text-align: left;
+  color: #342e29;
+  font: 23px/1.25 var(--pen);
+  letter-spacing: 0.055em;
+  background: linear-gradient(115deg, #f2e8d5, #fffaf0 52%, #efe3cc);
+  box-shadow:
+    1px 2px 3px #54421e26,
+    3px 10px 14px -4px #47361738;
+  transition:
+    translate 0.24s,
+    scale 0.24s,
+    rotate 0.28s,
+    box-shadow 0.22s;
+}
+.loose-page:after,
+.guide-leaf:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(../assets/grain.svg);
+  mix-blend-mode: multiply;
+  opacity: 0.125;
+  pointer-events: none;
+}
+.with-plates .loose-page:hover,
+.with-plates .loose-page:focus-visible {
+  translate: 0 -13px;
+  scale: 1.065;
+  rotate: 0deg;
+  z-index: 4;
+  box-shadow:
+    2px 4px 6px #3b270c24,
+    6px 18px 28px -6px #563f213b;
+}
+.loose-page:hover .plate-name,
+.loose-page:focus-visible .plate-name {
+  color: var(--blue);
+}
+.plate-name {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+  bottom: 12px;
+  left: 18px;
+  line-height: 1.25;
+}
+.with-plates .plate-name i {
+  font:
+    italic 700 18px/1 Mark,
+    serif;
+  letter-spacing: 0;
+  color: #2950bf;
+  position: static;
+}
+.charcoal {
+  display: block;
+  position: absolute;
+  mix-blend-mode: multiply;
+  background: no-repeat center/contain;
+}
+.charcoal.flower {
+  background-image: url(../assets/study.webp);
+}
+.charcoal.hand {
+  background-image: url(../assets/hand.webp);
+}
+.charcoal.skull,
+.charcoal.garden {
+  background-image: url(field-studies.png);
+  background-size: 200% 100%;
+}
+.charcoal.skull {
+  background-position: 0 50%;
+  clip-path: inset(0 6% 0 0);
+  filter: contrast(1.14);
+}
+.charcoal.garden {
+  background-position: 98% 50%;
+  filter: contrast(1.12);
+}
+.with-plates .sketch {
+  top: 9px;
+  left: 7px;
+  transform: none;
+  rotate: -8deg;
+  width: 267px;
+  height: 275px;
+  border-bottom: 4px double #b9a47d;
+}
+.with-plates .sketch .charcoal {
+  inset: 43px 2px 9px 12px;
+}
+.with-plates .sketch .plate-name {
+  left: 37px;
+  top: 12px;
+  bottom: auto;
+}
+.with-plates .hand-study {
+  right: auto;
+  bottom: auto;
+  left: 245px;
+  top: 90px;
+  transform: none;
+  rotate: 6deg;
+  width: 246px;
+  height: 202px;
+}
+.with-plates .hand-study .plate-name {
+  left: 22px;
+  right: auto;
+  rotate: 0deg;
+}
+.with-plates .hand-study .charcoal {
+  inset: 6px 14px 42px 12px;
+  rotate: 0deg;
+}
+.with-plates .head-study {
+  left: 482px;
+  top: 86px;
+  rotate: -5deg;
+  width: 200px;
+  height: 214px;
+  background: linear-gradient(99deg, #eee2cd 0%, #fff9ec 30%, #f7efdf);
+}
+.with-plates .head-study .charcoal {
+  inset: 2px 14px auto;
+  aspect-ratio: 1;
+}
+.with-plates .head-study .plate-name {
+  left: 25px;
+}
+.with-plates .court-study {
+  left: 665px;
+  top: 104px;
+  rotate: 5deg;
+  width: 260px;
+  height: 190px;
+}
+.with-plates .court-study .charcoal {
+  inset: 2px 12px 40px;
+  background-size: 200% 125%;
+}
+.court-study:before,
+.head-study:before,
+.observations figure:before {
+  content: '';
+  height: 33px;
+  width: 106px;
+  position: absolute;
+  left: 50%;
+  top: -16px;
+  translate: -50% 0;
+  rotate: -8deg;
+  opacity: 0.86;
+  background: linear-gradient(114deg, #bfa77b84, #ddc69dd6, #cdb693bd);
+  clip-path: polygon(
+    2% 0,
+    100% 0,
+    98% 15%,
+    100% 33%,
+    97% 51%,
+    100% 68%,
+    98% 84%,
+    100% 100%,
+    0 99%,
+    2% 83%,
+    0 62%,
+    2% 45%,
+    0 22%
+  );
+}
+.head-study:before {
+  width: 77px;
+  height: 26px;
+  top: -6px;
+  rotate: 8deg;
+  background: #9bafa47d;
+}
+.paint-test {
+  position: absolute;
+  width: 173px;
+  height: 39px;
+  left: 279px;
+  top: 28px;
+  rotate: -5deg;
+  background: linear-gradient(
+    90deg,
+    #c93e26 30%,
+    transparent 30% 34%,
+    #77917b 34% 64%,
+    transparent 64% 68%,
+    #d0aa68 68%
+  );
+  clip-path: polygon(
+    1% 19%,
+    11% 6%,
+    19% 12%,
+    22% 4%,
+    56% 14%,
+    68% 5%,
+    86% 12%,
+    99% 5%,
+    97% 24%,
+    100% 36%,
+    97% 59%,
+    99% 80%,
+    88% 90%,
+    83% 83%,
+    56% 100%,
+    41% 92%,
+    20% 96%,
+    15% 85%,
+    0 99%,
+    3% 56%,
+    0 33%
+  );
+}
+/* Paper swallow. Its spine is the hinge for both wings. */
+.guide-trigger {
+  position: absolute;
+  left: 678px;
+  top: 0;
+  width: 244px;
+  height: 206px;
+  color: #203866;
+}
+.swallow-home {
+  display: block;
+  position: absolute;
+  left: 21px;
+  top: -1px;
+  width: 202px;
+  transition: scale 0.5s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+.paper-swallow {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(1px 2px 1px #34260726) drop-shadow(3px 10px 5px #28251a24);
+}
+.swallow-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  font: 500 25px/1.5 var(--pen);
+  letter-spacing: 0.135em;
+}
+.swallow-label svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  transition: translate 0.32s;
+}
+.guide-trigger:is(:hover, :focus-visible) .swallow-home {
+  scale: 1.09;
+}
+.guide-trigger:is(:hover, :focus-visible) .swallow-label svg {
+  translate: 3px -3px;
+}
+.guide-trigger:is(:hover, :focus-visible) .swallow-label {
+  color: var(--blue);
+}
+.swallow-trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #947139;
+  fill: none;
+  stroke-width: 1.5;
+  stroke-dasharray: 0.004 0.01;
+  stroke-linecap: round;
+}
+.guide-flight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+}
+.guide-flight > div {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(70px, 7vw, 150px);
+}
+.in-flight :is(.swallow-home, .swallow-perch) {
+  visibility: hidden;
+}
+#home.reading-plates .canvas-controls {
+  visibility: hidden;
+}
+/* Hide the inert canvas as a single layer. Descendants animated during
+   the return flight should never inherit a hidden visibility state. */
+#home.reading-plates:not(.in-flight) #viewport {
+  opacity: 0;
+}
+/* The portfolio's IntersectionObserver pauses the three video cards while
+   they are out of layout and resumes them as the guide flies back. */
+#home.reading-plates:not(.in-flight) #cards {
+  display: none;
+}
+.far-fold {
+  transform-origin: 132px 79px;
+}
+.near-fold {
+  transform-origin: 142px 80px;
+}
+.swallow-perch .far-fold {
+  transform: rotate3d(0.91, -0.42, 0, 37deg);
+}
+.swallow-perch .near-fold {
+  transform: rotate3d(0.91, -0.42, 0, -39deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .swallow-home .paper-swallow {
+    animation: glide-paper 5.8s ease-in-out infinite;
+  }
+  .swallow-home .far-fold {
+    animation: lift-wing 5.8s ease-in-out infinite;
+  }
+  .swallow-home .near-fold {
+    animation: dip-wing 5.8s ease-in-out infinite;
+  }
+  .guide-flight .far-fold {
+    animation: lift-wing 0.63s ease-in-out infinite;
+  }
+  .guide-flight .near-fold {
+    animation: dip-wing 0.63s ease-in-out infinite;
+  }
+  .guide-trigger:is(:hover, :focus-visible) .far-fold {
+    animation: lift-ready 1.15s ease-in-out infinite;
+  }
+  .guide-trigger:is(:hover, :focus-visible) .near-fold {
+    animation: dip-ready 1.15s ease-in-out infinite;
+  }
+}
+@keyframes glide-paper {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+}
+@keyframes lift-wing {
+  0%,
+  56%,
+  100% {
+    transform: rotate3d(0.91, -0.42, 0, 4deg);
+  }
+  22% {
+    transform: rotate3d(0.91, -0.42, 0, 36deg);
+  }
+  76% {
+    transform: rotate3d(0.91, -0.42, 0, -13deg);
+  }
+}
+@keyframes dip-wing {
+  0%,
+  56%,
+  100% {
+    transform: rotate3d(0.91, -0.42, 0, -6deg);
+  }
+  25% {
+    transform: rotate3d(0.91, -0.42, 0, -32deg);
+  }
+  76% {
+    transform: rotate3d(0.91, -0.42, 0, 15deg);
+  }
+}
+@keyframes lift-ready {
+  0%,
+  100% {
+    transform: rotate3d(0.91, -0.42, 0, 0deg);
+  }
+  50% {
+    transform: rotate3d(0.91, -0.42, 0, 42deg);
+  }
+}
+@keyframes dip-ready {
+  0%,
+  100% {
+    transform: rotate3d(0.91, -0.42, 0, 0deg);
+  }
+  50% {
+    transform: rotate3d(0.91, -0.42, 0, -37deg);
+  }
+}
+
+/* The destination is another part of the canvas. */
+.field-guide {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  color: #27221f;
+}
+.guide-desk {
+  position: absolute;
+  width: 1180px;
+  height: 680px;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  scale: var(--book-scale);
+}
+.guide-back,
+.guide-pager,
+.journal-label,
+.guide-heading,
+.guide-tabs button,
+.finding h3,
+.guide-pager button {
+  display: flex;
+  align-items: center;
+}
+.guide-back,
+.journal-label {
+  position: absolute;
+  top: 11px;
+  height: 42px;
+}
+.guide-back {
+  left: 49px;
+  font-size: 17px;
+  gap: 12px;
+  letter-spacing: 0.06em;
+}
+.guide-back svg,
+.guide-pager svg {
+  width: 23px;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.guide-back:hover {
+  color: var(--blue);
+}
+.journal-label {
+  right: 88px;
+  font: 22px var(--pen);
+  gap: 14px;
+  rotate: -3deg;
+  color: var(--blue);
+}
+.journal-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.journal-label span {
+  font: 11px/1 Arial;
+  letter-spacing: 0.22em;
+}
+.guide-book {
+  position: absolute;
+  left: 50px;
+  top: 77px;
+  width: 1040px;
+  height: 504px;
+  isolation: isolate;
+}
+.paper-pile {
+  position: absolute;
+  inset: -5px -8px -10px;
+  background: #765634;
+  border-radius: 11px 12px 14px 11px;
+  box-shadow:
+    1px 2px 3px #180f0438,
+    7px 15px 28px -7px #3b280b46,
+    3px 40px 100px -45px #30170047;
+  z-index: -2;
+}
+.guide-leaf {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  border-radius: 5px 4px 5px 6px;
+  color: #28251f;
+  background-color: #fffaf0;
+  box-shadow:
+    0 1px #d0bfa9,
+    0 3px #fff9e9,
+    0 4px #ad9c7e,
+    0 6px #f8f1e3,
+    0 7px #a6997f;
+}
+.left-leaf {
+  left: 0;
+  background-image:
+    linear-gradient(91deg, #efe3ce72, #fffdf600 10% 90%, #a58d6230 98%, #5e431728),
+    repeating-linear-gradient(0deg, #70868110 0 1px, transparent 1px 23px),
+    repeating-linear-gradient(90deg, #70868110 0 1px, transparent 1px 23px);
+  border-right: 1px solid #78684c7a;
+}
+.right-leaf {
+  right: 0;
+  background-image: linear-gradient(
+    90deg,
+    #70502c3d,
+    #a58d622a 3%,
+    #fffdf600 12%,
+    #f6ebd83d 94%,
+    #d4c09833
+  );
+  border-left: 1px solid #76644284;
+}
+.guide-leaf:after {
+  opacity: 0.08;
+  border-radius: inherit;
+}
+.guide-rings {
+  position: absolute;
+  z-index: 2;
+  top: 15px;
+  bottom: 15px;
+  left: 50%;
+  translate: -50% 0;
+  width: 43px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  pointer-events: none;
+}
+.guide-rings i {
+  height: 9px;
+  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    #433e3a 1%,
+    #99928b 19%,
+    #fdfaf5 36%,
+    #a09894 48%,
+    #3c3832 83%,
+    #6b655e
+  );
+  border: 0.6px solid #40352891;
+  box-shadow: 1px 2px 2px #33271977;
+}
+.guide-rings i:after,
+.guide-rings i:before {
+  content: '';
+  position: absolute;
+  margin-top: -3px;
+  background: #3e352b;
+  border-radius: 50%;
+  width: 13px;
+  height: 13px;
+  box-shadow:
+    0 1px 2px #fff,
+    inset 0 0 3px #181009;
+  z-index: -1;
+}
+.guide-rings i:before {
+  left: -2px;
+}
+.guide-rings i:after {
+  right: -2px;
+}
+.guide-heading {
+  position: absolute;
+  top: 27px;
+  left: 39px;
+  right: 41px;
+  gap: 15px;
+}
+.guide-heading em {
+  color: var(--blue);
+  font:
+    italic 700 25px/1 Mark,
+    serif;
+}
+.guide-heading h2 {
+  font: 500 30px/1.32 var(--pen);
+  letter-spacing: 0.045em;
+  rotate: -3deg;
+  position: relative;
+}
+.guide-heading h2:after {
+  position: absolute;
+  content: '';
+  left: -5px;
+  right: -6px;
+  bottom: -4px;
+  rotate: -1deg;
+  height: 7px;
+  border-radius: 50%;
+  border-top: 2px solid var(--blue);
+}
+.guide-heading i {
+  margin-left: auto;
+  font:
+    italic 17px/1.2 Georgia,
+    serif;
+  color: #827566;
+}
+.specimen {
+  position: absolute;
+  width: 362px;
+  height: 362px;
+  left: 71px;
+  top: 79px;
+}
+.specimen .charcoal {
+  inset: 0;
+}
+.specimen[data-art='hand'] {
+  width: 432px;
+  height: 306px;
+  top: 101px;
+  left: 37px;
+}
+.specimen[data-art='garden'] {
+  width: 408px;
+  height: 362px;
+  top: 75px;
+  left: 45px;
+}
+.hotspot {
+  position: absolute;
+  translate: -50% -50%;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #fffefa;
+  box-shadow:
+    0 1px 6px #332a1a55,
+    0 0 0 3px #fff9;
+  border: 1.6px solid var(--blue);
+  color: var(--blue);
+  font:
+    italic 700 17px/1 Mark,
+    serif;
+  border-radius: 50%;
+  transition: scale 0.2s;
+}
+.hotspot:hover {
+  scale: 1.13;
+}
+.hotspot[aria-pressed='true'] {
+  color: white;
+  background: var(--blue);
+  outline: 1.5px dashed var(--blue);
+  outline-offset: 7px;
+}
+.swallow-perch {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  bottom: 13px;
+  left: 43px;
+  width: 83px;
+}
+.swallow-perch .paper-swallow {
+  filter: drop-shadow(1px 3px 2px #44301325);
+}
+.tip-note {
+  position: absolute;
+  bottom: 30px;
+  left: 147px;
+  color: #4d5157;
+  font: 17px/1.3 var(--pen);
+  letter-spacing: 0.05em;
+}
+.observations {
+  margin: 33px 44px 0 49px;
+}
+.observations figure {
+  height: 242px;
+  position: relative;
+  rotate: 1.1deg;
+  background: white;
+  padding: 8px;
+  box-shadow:
+    1px 2px 3px #35251838,
+    3px 10px 15px -6px #30200c33;
+}
+.observations figure:before {
+  z-index: 1;
+  width: 105px;
+  height: 28px;
+  rotate: -6deg;
+  top: -11px;
+}
+.observations img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.observations figure span {
+  position: absolute;
+  bottom: 15px;
+  right: 18px;
+  color: white;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  background: #17110b91;
+  padding: 3px 8px;
+}
+.finding {
+  margin: 23px 8px 0 7px;
+}
+.finding small {
+  font:
+    500 13px/1.4 'PingFang SC',
+    sans-serif;
+  color: var(--blue);
+  letter-spacing: 0.15em;
+  white-space: pre;
+}
+.finding h3 {
+  font: 700 28px/1.36 var(--song);
+  margin: 6px 0 10px;
+  letter-spacing: 0.05em;
+}
+.finding p {
+  font:
+    17px/1.86 'Kaiti SC',
+    STKaiti,
+    KaiTi,
+    serif;
+  letter-spacing: 0.022em;
+  text-wrap: pretty;
+  color: #493e33;
+}
+.guide-tabs {
+  position: absolute;
+  left: 100%;
+  top: 42px;
+  display: grid;
+  gap: 9px;
+  z-index: -1;
+}
+.guide-tabs button {
+  justify-content: center;
+  writing-mode: vertical-rl;
+  width: 62px;
+  margin-left: -10px;
+  padding-left: 5px;
+  height: 87px;
+  background: #ead9b4;
+  box-shadow:
+    inset 5px 0 6px #432e1624,
+    2px 4px 4px #39220929;
+  border-radius: 1px 9px 9px 0;
+  font: 21px/1 var(--pen);
+  letter-spacing: 0.19em;
+  transition: translate 0.2s;
+}
+.guide-tabs button:nth-child(2) {
+  background: #edbb9a;
+}
+.guide-tabs button:nth-child(3) {
+  background: #b4c4ce;
+}
+.guide-tabs button:nth-child(4) {
+  background: #bbc9af;
+}
+.guide-tabs button:hover,
+.guide-tabs button[aria-pressed='true'] {
+  translate: 10px 0;
+}
+.guide-tabs button[aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.guide-pager {
+  position: absolute;
+  gap: 28px;
+  bottom: 17px;
+  left: 50%;
+  translate: -50% 0;
+}
+.guide-pager button {
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  background: #fffef9;
+  border: 1px solid #aca799;
+  border-radius: 50%;
+}
+.guide-pager button:last-child,
+.guide-pager button:hover {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+.guide-count {
+  font:
+    italic 700 19px/1 Mark,
+    serif;
+  white-space: pre;
+  letter-spacing: 0.065em;
+}
+
+.observations figure.study-image img {
+  object-fit: contain;
+  background: #f9f1df;
+  background: linear-gradient(120deg, #f2e6d3, #fcf8f1);
+}
+.observations figure.study-image img {
+  padding: 8px;
+}
+.trace-detail {
+  position: absolute;
+  inset: 8px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.trace-detail svg {
+  height: 100%;
+  width: 100%;
+  stroke-width: 2.3;
+  stroke: var(--blue);
+  stroke-linecap: round;
+  fill: none;
+}
+.trace-detail path {
+  stroke-dasharray: 6 6;
+}
+.guide-flight .swallow-trail mask path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 9;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+}
+
+/* A single sheet bends around the fixed binding. The old and new spreads
+   stay flat underneath it, with the cast shadow clipped to the paper. */
+.page-turn,
+.turn-bed,
+.turn-sheet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.page-turn {
+  z-index: 1;
+}
+.turn-bed {
+  overflow: hidden;
+}
+.turn-shadow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 4%,
+    #482b1014 28%,
+    #39220a3b 44%,
+    #30190659 50%,
+    #39220a3b 56%,
+    #482b1014 72%,
+    transparent 96%
+  );
+}
+.turn-band {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+.turn-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  contain: strict;
+  backface-visibility: hidden;
+}
+/* A small overlap prevents subpixel seams on scaled desks. */
+.turn-band:not(:last-child) .turn-face {
+  right: -1px;
+}
+.turn-face.reverse {
+  transform: rotateY(180deg);
+}
+.turn-face .guide-leaf {
+  width: var(--leaf-width);
+  box-shadow: none;
+}
+.turn-face.front .guide-leaf {
+  left: var(--cut);
+  right: auto;
+}
+.turn-face.reverse .guide-leaf {
+  right: var(--cut);
+  left: auto;
+}
+/* Keep the grain on the moving paper without a separate blend pass. */
+.turn-face .guide-leaf:after {
+  mix-blend-mode: normal;
+}
+.turn-tone {
+  position: absolute;
+  inset: 0;
+  background-size: var(--leaf-width) 100%;
+  background-position: left var(--cut) top;
+  background-image: linear-gradient(
+    90deg,
+    #43250f47,
+    #63371219 33%,
+    #fff5dc30 77%,
+    #fffdf960 95%,
+    #6036101c
+  );
+}
+.reverse .turn-tone {
+  background-position: right var(--cut) top;
+  background-image: linear-gradient(
+    90deg,
+    #7f5d3852,
+    #5a391427 16%,
+    #fffdf848 53%,
+    #b48b5424 80%,
+    #4731164f
+  );
+}
+.turn-band:last-child .front .turn-tone {
+  box-shadow: inset -1px 0 #8871506b;
+}
+.turn-band:last-child .reverse .turn-tone {
+  box-shadow: inset 1px 0 #8871506b;
+}
