@@ -203,6 +203,7 @@ function contact() {
 <span><i>GitHub</i>@230107202001</span>
 <svg viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" stroke-width="2"/></svg>
 </a>
+<a class="dl" href="profile/resume.pdf" download="钱世杰-人工智能.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3V16M7 11L12 16L17 11M3 16V21H21V16"/></svg>下载简历 <small>PDF</small></a>
 </div>
 </article>
 </div>
