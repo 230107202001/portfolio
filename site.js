@@ -60,21 +60,38 @@ const state = {
   y: 0,
   zoom: 0.6,
   scale: 1,
-  selected: 2,
+  selected: 1,
   paused: reduce.matches,
   process: false,
   tool: 'pointer',
 };
-const keys = ['camellia', 'skull', 'swallow'];
+const keys = ['camellia', 'skull', 'swallow', 'alice'];
 const featured = keys.map((id) => projects.find((p) => p.id === id));
-const filmLabel = (i) => '<small>' + num(i) + '</small>' + featured[i].title + icon('ne');
+const gameBadge = `<span class="game-play">
+  <svg viewBox="0 0 36 26" aria-hidden="true">
+    <path d="M12 4C6 4 5 6 3 13S2 23 5 23c3 0 6-5 7-5h12c1 0 4 5 7 5s4-3 2-10-3-9-9-9Z"/>
+    <path d="M8 11h6m-3-3v6m12-2h.3m3.6-3h.3"/>
+  </svg>试玩
+</span>`;
+function cardLink(p, process) {
+  if (process) return '#' + p.id + '/process';
+  return p.game ? p.url : '#' + p.id;
+}
+function cardLabel(p, i, process) {
+  const label = process ? p.subtitle : p.title;
+  return '<small>' + num(i) + '</small>' + label + icon('ne') + (p.game && !process ? gameBadge : '');
+}
+function cardAction(p, process) {
+  if (process) return '查看' + p.title + '创作过程';
+  return p.game ? '试玩' + p.title + '（在新标签页打开）' : '打开' + p.title;
+}
 $('#cards').innerHTML = featured
   .map(
     (p, i) => `
   <div class="card-wrap" data-key="${p.id}">
-    <a class="card paper" href="#${p.id}" aria-label="打开${p.title}">
-      <span class="visual">${clip(p)}<img data-study-src="assets/${p.studies[i === 2 ? 1 : 0][0]}.webp" alt=""></span>
-      <span class="label">${filmLabel(i)}</span>
+    <a class="card paper${p.game ? ' game-link' : ''}" href="${cardLink(p, false)}"${p.game ? external : ''} aria-label="${cardAction(p, false)}" draggable="false">
+      <span class="visual">${clip(p)}<img data-study-src="assets/${p.studies[p.id === 'swallow' ? 1 : 0][0]}.webp" alt=""></span>
+      <span class="label">${cardLabel(p, i, false)}</span>
       ${i === 0 ? '<span class="tape"></span>' : ''}${focusFrame}
     </a>
   </div>`,
@@ -86,7 +103,7 @@ function select(i) {
   state.selected = i;
   cards.forEach((c, k) => c.classList.toggle('selected', k === i));
 }
-select(2);
+select(state.selected);
 cards.forEach((card, i) => {
   card.addEventListener('pointerenter', (e) => {
     if (!gesture && e.pointerType === 'mouse' && state.tool === 'pointer') select(i);
@@ -103,10 +120,11 @@ function showProcess(value) {
     const p = featured[i];
     const still = $('[data-study-src]', c);
     if (value && !still.src) still.src = still.dataset.studySrc;
-    $('.card', c).href = '#' + p.id + (value ? '/process' : '');
-    $('.label', c).innerHTML = value
-      ? '<small>' + num(i) + '</small>' + p.subtitle + icon('ne')
-      : filmLabel(i);
+    const link = $('.card', c);
+    link.href = cardLink(p, value);
+    link.setAttribute('aria-label', cardAction(p, value));
+    if (p.game) link.target = value ? '_self' : '_blank';
+    $('.label', c).innerHTML = cardLabel(p, i, value);
   });
   $('.island p').textContent = value ? 'PROCESS NOTES' : 'SELECTED WORKS';
   syncMedia();
@@ -153,7 +171,7 @@ function resetBoard(restore) {
       delete c.dataset.y;
       $('.map span:nth-child(' + (i + 1) + ')').removeAttribute('style');
     });
-    select(2);
+    select(keys.indexOf('skull'));
     setTool('pointer');
   }
   paintBoard();
@@ -379,6 +397,7 @@ function info(id) {
     html = `<div class="copy small"><h2>骨镜与解剖图层</h2>
     <p>原始模型来自 <a href="https://lifesciencedb.jp/bp3d/"${external}>BodyParts3D © DBCLS</a>，经 <a href="https://github.com/DZLimited/X-Ray-Mirror"${external}>DZLimited / X-Ray-Mirror</a> 和 <a href="${gh}/skull-mirror"${external}>Skull Mirror</a> 整理。颅骨与下颌网格经压缩，用于三维旋转与开合演示。颅骨、脑组织与手骨图重新调整了姿态、透视着色和镜头。改编模型、图像与视频采用 <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/"${external}>CC BY-SA 2.1 JP</a> 许可。</p>
     <h2>拈花成画与春庭之外</h2><p>山茶与线稿由作品集版本的三维花瓣模型生成。《春庭之外》首页封面按原速节选，详情保留完整短片。蓝色纸燕和场景分镜来自原项目，米色折纸燕为画布装饰模型。</p>
+    <h2>爱丽丝梦游仙境</h2><p>城堡动态封面是用生成式工具制作的概念短片。关卡手记中的画面来自游戏实机，三维场景和编辑器使用 Three.js 构建。</p>
     <h2>字体</h2><p>Noto Serif SC · LXGW WenKai Mono TC · Bodoni Moda · Anton。字体随附 SIL Open Font License。</p></div>`;
   }
   return `<div class="info ${id}"><a class="back" href="#works">${icon('left')} 返回画布</a><div class="info-title"><h1>${en}</h1><span>${cn}</span></div><section>${html}</section></div>`;

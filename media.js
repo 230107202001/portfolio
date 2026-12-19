@@ -16,16 +16,16 @@ function clip(p, detail = false) {
   const duration = p.id === 'swallow' ? 13.5 : 8;
   return `<img class="film-cover" src="${previews[p.id]}" alt="">
     <video data-piece="${p.id}" muted loop playsinline preload="none"
-      aria-label="${p.title}${detail ? '作品展示' : '动态封面'}"></video>
+      aria-label="${p.title}${detail && !p.game ? '作品展示' : '动态封面'}"></video>
     ${detail ? `<div class="film-tools">
       <button class="film-play"></button>
       <span class="film-clock"></span>
       <input class="film-seek" type="range" min="0" max="${duration}" value="0" step="0.01" aria-label="播放进度" disabled>
-      <div class="film-quality" role="group" aria-label="画质">
+      ${p.game ? '<span class="film-caption">概念短片</span>' : `<div class="film-quality" role="group" aria-label="画质">
         <button data-size="720" aria-pressed="true">720p</button>
         <button data-size="1080" aria-pressed="false">1080p</button>
         ${p.id === 'swallow' ? '<button data-size="2160" aria-pressed="false">4K</button>' : ''}
-      </div>
+      </div>`}
     </div><p class="film-message" role="status"></p>` : ''}`;
 }
 
@@ -166,7 +166,10 @@ function playerFor(video, signal) {
   on('error', fault);
   on('loadedmetadata', () => {
     if (targetTime && video.duration > targetTime) video.currentTime = targetTime;
-    if (seek) seek.disabled = false;
+    if (seek) {
+      if (Number.isFinite(video.duration)) seek.max = video.duration;
+      seek.disabled = false;
+    }
     updateClock();
   });
   on('timeupdate', () => {

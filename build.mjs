@@ -9,7 +9,7 @@ const inline = (path, mime) => 'data:' + mime + ';base64,' + readFileSync(path).
 const minify = (input, flags) => execFileSync(process.env.ESBUILD || 'esbuild',
   ['--minify', '--charset=utf8', '--target=es2021', ...flags], {input, encoding: 'utf8'});
 
-const posters = Object.fromEntries(['camellia','skull','swallow','bone','brain','hand'].map(key =>
+const posters = Object.fromEntries(['camellia','skull','swallow','alice','bone','brain','hand'].map(key =>
   [key, inline('assets/light/' + key + '-tiny.webp', 'image/webp')]));
 const sources = ['projects.js', 'journal.js', 'media.js', 'anatomy/atlas.js', 'site.js'];
 const js = minify([

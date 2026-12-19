@@ -190,9 +190,7 @@ nav .icon {
   touch-action: none;
 }
 #home:after,
-.paper:after,
-.studies a:after,
-.swatch:after {
+.paper:after {
   content: '';
   position: absolute;
   pointer-events: none;
@@ -314,22 +312,28 @@ nav .icon {
   touch-action: none;
 }
 .card-wrap[data-key='camellia'] {
-  left: 50px;
-  top: 46px;
-  width: 444px;
-  --angle: -6.9deg;
+  left: 44px;
+  top: 14px;
+  width: 442px;
+  --angle: -6deg;
 }
 .card-wrap[data-key='skull'] {
-  right: 65px;
-  top: 39px;
-  width: 480px;
-  --angle: 3.4deg;
+  right: 43px;
+  top: 29px;
+  width: 475px;
+  --angle: 3.9deg;
 }
 .card-wrap[data-key='swallow'] {
-  right: 76px;
-  bottom: 17px;
-  width: 500px;
-  --angle: -6deg;
+  right: 49px;
+  bottom: 21px;
+  width: 475px;
+  --angle: -5.4deg;
+}
+.card-wrap[data-key='alice'] {
+  left: 40px;
+  bottom: 10px;
+  width: 477px;
+  --angle: 4deg;
 }
 .card {
   background: #fffdfa;
@@ -365,8 +369,31 @@ nav .icon {
   overflow: hidden;
   background: #eeeae3;
 }
-[data-key='camellia'] .visual {
-  aspect-ratio: 1.45;
+[data-key='camellia'] .visual,
+[data-key='swallow'] .visual {
+  aspect-ratio: 1.56;
+}
+.game-link .visual {
+  aspect-ratio: 1.62;
+  background: #f2e8d5;
+}
+.game-play {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--blue);
+  letter-spacing: .09em;
+  font: 600 19px/1 'PingFang SC', sans-serif;
+}
+.game-play svg {
+  width: 36px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .card img,
 .card video {
@@ -392,6 +419,10 @@ nav .icon {
   letter-spacing: 0.075em;
   height: 45px;
   padding: 1px 12px 3px;
+}
+.game-link .label {
+  font-family: 'Songti SC', 'STSong', 'Source Han Serif SC', Song, serif;
+  white-space: nowrap;
 }
 .label small {
   font:
@@ -515,7 +546,7 @@ nav .icon {
   fill: none;
 }
 .first-note {
-  left: 533px;
+  left: 515px;
   top: 84px;
 }
 .first-note svg {
@@ -524,8 +555,19 @@ nav .icon {
   width: 122px;
 }
 .last-note {
-  right: 625px;
-  bottom: 76px;
+  right: 633px;
+  bottom: 64px;
+}
+.game-note {
+  left: 594px;
+  top: 554px;
+  rotate: 7deg;
+}
+.game-note svg {
+  left: -60px;
+  top: 33px;
+  width: 80px;
+  height: 48px;
 }
 .last-note svg {
   width: 151px;
@@ -567,13 +609,13 @@ nav .icon {
   position: absolute;
   width: 64px;
   height: 33px;
-  left: 379px;
-  top: 385px;
+  left: 506px;
+  top: 374px;
   background:
     radial-gradient(ellipse at 65% 120%, #fd9f83, transparent 59%),
     linear-gradient(135deg, #ee7661, #af1226 43%, #d72528 78%, #fe9f69);
   border-radius: 91% 9% 91% 9%/60% 18% 82% 40%;
-  transform: rotate(39deg);
+  transform: rotate(71deg);
   box-shadow:
     9px 12px 8px -6px #54290c44,
     inset 1px 3px 4px #fff4;
@@ -589,169 +631,7 @@ nav .icon {
 }
 .studies {
   position: absolute;
-  left: 59px;
-  bottom: 15px;
-  width: 531px;
-  height: 308px;
   z-index: 1;
-  font-size: 17px;
-}
-.studies a,
-.swatch {
-  position: absolute;
-  display: block;
-  background: linear-gradient(112deg, #f4ead9, #f8f2e8 65%, #ece0cb);
-  box-shadow:
-    2px 4px 4px #6b553423,
-    6px 15px 18px -5px #73522644;
-  transition: translate 0.3s;
-}
-.studies a:hover {
-  translate: 0 -5px;
-}
-.sketch {
-  width: 310px;
-  height: 286px;
-  top: 0;
-  left: 8px;
-  transform: rotate(-9deg);
-  border-bottom: 3px double #d5b894;
-}
-.sketch img {
-  position: absolute;
-  width: 249px;
-  left: 39px;
-  top: 31px;
-  mix-blend-mode: multiply;
-}
-.sketch svg {
-  width: 100%;
-  stroke-width: 0.96;
-}
-.sketch b,
-.sketch em,
-.sketch i {
-  position: absolute;
-  font-weight: 400;
-  font-style: normal;
-}
-.sketch b {
-  top: 16px;
-  left: 48px;
-  letter-spacing: 0.11em;
-  font-size: 19px;
-}
-.sketch em {
-  left: 26px;
-  bottom: 31px;
-}
-.sketch i {
-  right: 12px;
-  top: 32px;
-}
-.binding {
-  position: absolute;
-  top: 12px;
-  left: -11px;
-  width: 26px;
-  bottom: 7px;
-  background:
-    radial-gradient(
-        ellipse 16px 5px at 12px 50%,
-        transparent 61%,
-        #483d2c 65%,
-        #9e8868 73%,
-        #342316 79%,
-        transparent 88%
-      )
-      0 0/100% 25px,
-    radial-gradient(ellipse 4px 5px at 87% 50%, #47392c 66%, transparent 88%) 0 0/100% 25px;
-  filter: drop-shadow(1px 3px 1px #58340970);
-}
-.swatch {
-  left: 318px;
-  top: 11px;
-  width: 149px;
-  height: 176px;
-  transform: rotate(-4deg);
-  padding: 17px 11px;
-}
-.swatch i {
-  display: block;
-  height: 37px;
-  margin-bottom: 4px;
-  transform: rotate(-8deg);
-  background:
-    linear-gradient(172deg, transparent 3%, var(--pigment) 40%, var(--pigment) 73%, transparent),
-    url(assets/grain.svg);
-  background-blend-mode: multiply;
-  clip-path: polygon(
-    3% 50%,
-    5% 36%,
-    1% 32%,
-    14% 32%,
-    9% 29%,
-    15% 21%,
-    34% 13%,
-    39% 15%,
-    60% 10%,
-    93% 8%,
-    88% 14%,
-    99% 16%,
-    95% 24%,
-    100% 25%,
-    89% 31%,
-    96% 31%,
-    99% 40%,
-    93% 42%,
-    96% 59%,
-    88% 60%,
-    96% 63%,
-    92% 67%,
-    98% 71%,
-    88% 71%,
-    96% 75%,
-    76% 75%,
-    48% 83%,
-    12% 90%,
-    14% 83%,
-    1% 87%,
-    5% 72%,
-    0 73%,
-    4% 59%,
-    0 55%
-  );
-}
-.swatch i:first-child {
-  --pigment: #d54029;
-}
-.swatch i:nth-child(2) {
-  --pigment: #71917b;
-  rotate: 3deg;
-}
-.swatch i:last-child {
-  --pigment: #cfbe94;
-}
-.hand-study {
-  width: 280px;
-  height: 165px;
-  right: 0;
-  bottom: -3px;
-  transform: rotate(6.8deg);
-  font-size: 16px;
-}
-.hand-study img {
-  position: absolute;
-  width: 213px;
-  left: 13px;
-  top: 12px;
-  mix-blend-mode: multiply;
-}
-.hand-study span {
-  position: absolute;
-  bottom: 12px;
-  right: 16px;
-  rotate: -6deg;
 }
 .canvas-controls {
   zoom: var(--desk-scale);
@@ -855,9 +735,10 @@ nav .icon {
   width: 26%;
 }
 .map span:nth-child(4) {
-  top: 60%;
-  left: 12%;
-  width: 19%;
+  top: 58%;
+  left: 10%;
+  width: 23%;
+  transform: rotate(5deg);
 }
 .map b {
   background: #1648ff06;
@@ -888,9 +769,6 @@ body.paused #home * {
 }
 .card:after {
   display: none;
-}
-.swatch i {
-  background: linear-gradient(164deg, #fff7, transparent 37%, #fff3), var(--pigment);
 }
 .inactive {
   pointer-events: none;
@@ -968,7 +846,7 @@ body.paused #home * {
 .project-title {
   display: flex;
   align-items: baseline;
-  gap: 1.6vw;
+  gap: 3px 1.6vw;
   flex-wrap: wrap;
   margin: 10px 0 3px;
 }
@@ -1312,9 +1190,14 @@ body.paused #home * {
     margin: 5px 0 2px;
   }
 }
+@media (max-height: 620px) {
+  .editorial h1 {
+    font-size: calc(min(9.2vw, 13.4vh) / var(--desk-scale));
+  }
+}
 @media (max-width: 1050px) {
   .project-title {
-    gap: 1vw;
+    gap: 3px 1vw;
   }
   .project-title i {
     font-size: 1.9vw;

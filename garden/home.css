@@ -266,35 +266,94 @@
   }
 }
 
-/* Loose studies occupy the blank space below the mode switch. The cards keep their original coordinates. */
-.with-plates .last-note {
-  display: none;
-}
-.with-plates .studies {
-  left: 53px;
-  bottom: 10px;
-  width: 938px;
-  height: 305px;
-  z-index: 1;
+/* The cord sits above the board, outside the cutout in the drawing layer.
+   Only interactive items catch clicks. Blank paper still receives strokes and pans. */
+.with-plates #world {
+  z-index: 2;
   pointer-events: none;
 }
-.with-plates .loose-page {
-  position: absolute;
-  display: block;
+.with-plates #world :is(.card-wrap, .island, .guide-trigger, .loose-page) {
   pointer-events: auto;
+}
+.with-plates .studies {
+  inset: -274px auto auto 690px;
+  width: 691px;
+  height: 196px;
+  transform-origin: 50% 100%;
+  rotate: 2.2deg;
+}
+.studies .cord-notes {
+  width: 810px;
+  height: 92px;
+  top: -17px;
+  left: -60px;
+  overflow: visible;
+}
+.loose-page {
+  position: absolute;
+  width: 162px;
+  height: 174px;
+  display: block;
   text-align: left;
-  color: #342e29;
-  font: 23px/1.25 var(--pen);
-  letter-spacing: 0.055em;
+  color: #342e28;
+  font: 500 19px/1.25 var(--pen);
+  letter-spacing: 0.03em;
   background: linear-gradient(115deg, #f2e8d5, #fffaf0 52%, #efe3cc);
   box-shadow:
     1px 2px 3px #54421e26,
     3px 10px 14px -4px #47361738;
   transition:
-    translate 0.24s,
-    scale 0.24s,
-    rotate 0.28s,
+    translate 0.36s,
+    scale 0.36s,
+    rotate 0.36s,
     box-shadow 0.22s;
+}
+.loose-page[data-plate='flower'] {
+  left: 2px;
+  top: 28px;
+  rotate: -6deg;
+  border-bottom: 4px double #b9a47d;
+}
+.loose-page[data-plate='hand'] {
+  left: 173px;
+  top: 43px;
+  rotate: 3.8deg;
+}
+.loose-page[data-plate='skull'] {
+  left: 344px;
+  top: 33px;
+  rotate: -4deg;
+  background: linear-gradient(99deg, #eee2cd 0%, #fff9ec 30%, #f7efdf);
+}
+.loose-page[data-plate='garden'] {
+  left: 515px;
+  top: 12px;
+  rotate: 4deg;
+}
+.loose-page .peg {
+  position: absolute;
+  top: -19px;
+  left: 45%;
+  height: 38px;
+  width: 14px;
+  rotate: -8deg;
+  box-shadow: 1px 2px 2px #36201161;
+  background: linear-gradient(90deg, #a07343, #f5d9a3 21%, #cf9d60 84%, #986537);
+  border-radius: 2px;
+  z-index: 2;
+}
+.loose-page:nth-of-type(even) .peg {
+  rotate: 12deg;
+}
+.peg:after {
+  content: '';
+  position: absolute;
+  top: 41%;
+  left: -1px;
+  right: -1px;
+  height: 4px;
+  background: #544333;
+  box-shadow: 0 2px 1px #4537274d;
 }
 .loose-page:after,
 .guide-leaf:after {
@@ -306,33 +365,36 @@
   opacity: 0.125;
   pointer-events: none;
 }
-.with-plates .loose-page:hover,
-.with-plates .loose-page:focus-visible {
-  translate: 0 -13px;
-  scale: 1.065;
+.loose-page:is(:hover, :focus-visible) {
+  translate: 0 -28px;
+  scale: 1.14;
   rotate: 0deg;
   z-index: 4;
   box-shadow:
     2px 4px 6px #3b270c24,
     6px 18px 28px -6px #563f213b;
 }
-.loose-page:hover .plate-name,
-.loose-page:focus-visible .plate-name {
+/* Keep the original lower edge interactive as a page lifts under the cursor. */
+.loose-page:hover:before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -26px;
+}
+.loose-page:is(:hover, :focus-visible) .plate-name {
   color: var(--blue);
 }
 .plate-name {
   position: absolute;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  justify-content: center;
+  gap: 7px;
   white-space: nowrap;
-  bottom: 12px;
-  left: 18px;
-  line-height: 1.25;
+  inset: auto 0 10px;
 }
-.with-plates .plate-name i {
+.plate-name i {
   font:
-    italic 700 18px/1 Mark,
+    italic 700 16px/1 Mark,
     serif;
   letter-spacing: 0;
   color: #2950bf;
@@ -364,70 +426,24 @@
   background-position: 98% 50%;
   filter: contrast(1.12);
 }
-.with-plates .sketch {
-  top: 9px;
-  left: 7px;
-  transform: none;
-  rotate: -8deg;
-  width: 267px;
-  height: 275px;
-  border-bottom: 4px double #b9a47d;
+.loose-page .charcoal {
+  inset: 9px 9px 34px;
 }
-.with-plates .sketch .charcoal {
-  inset: 43px 2px 9px 12px;
+.loose-page .charcoal.skull {
+  inset: 6px 17px 35px;
 }
-.with-plates .sketch .plate-name {
-  left: 37px;
-  top: 12px;
-  bottom: auto;
+.loose-page .charcoal.garden {
+  inset: 9px 6px 29px;
 }
-.with-plates .hand-study {
-  right: auto;
-  bottom: auto;
-  left: 245px;
-  top: 90px;
-  transform: none;
-  rotate: 6deg;
-  width: 246px;
-  height: 202px;
+/* Keep the raised pages below the header on wide, short desktops. */
+@media (min-aspect-ratio: 17/10), (max-height: 680px) {
+  .with-plates .studies {
+    scale: 0.9;
+  }
+  .loose-page:is(:hover, :focus-visible) {
+    translate: 0 -12px;
+  }
 }
-.with-plates .hand-study .plate-name {
-  left: 22px;
-  right: auto;
-  rotate: 0deg;
-}
-.with-plates .hand-study .charcoal {
-  inset: 6px 14px 42px 12px;
-  rotate: 0deg;
-}
-.with-plates .head-study {
-  left: 482px;
-  top: 86px;
-  rotate: -5deg;
-  width: 200px;
-  height: 214px;
-  background: linear-gradient(99deg, #eee2cd 0%, #fff9ec 30%, #f7efdf);
-}
-.with-plates .head-study .charcoal {
-  inset: 2px 14px auto;
-  aspect-ratio: 1;
-}
-.with-plates .head-study .plate-name {
-  left: 25px;
-}
-.with-plates .court-study {
-  left: 665px;
-  top: 104px;
-  rotate: 5deg;
-  width: 260px;
-  height: 190px;
-}
-.with-plates .court-study .charcoal {
-  inset: 2px 12px 40px;
-  background-size: 200% 125%;
-}
-.court-study:before,
-.head-study:before,
 .observations figure:before {
   content: '';
   height: 33px;
@@ -455,57 +471,11 @@
     0 22%
   );
 }
-.head-study:before {
-  width: 77px;
-  height: 26px;
-  top: -6px;
-  rotate: 8deg;
-  background: #9bafa47d;
-}
-.paint-test {
-  position: absolute;
-  width: 173px;
-  height: 39px;
-  left: 279px;
-  top: 28px;
-  rotate: -5deg;
-  background: linear-gradient(
-    90deg,
-    #c93e26 30%,
-    transparent 30% 34%,
-    #77917b 34% 64%,
-    transparent 64% 68%,
-    #d0aa68 68%
-  );
-  clip-path: polygon(
-    1% 19%,
-    11% 6%,
-    19% 12%,
-    22% 4%,
-    56% 14%,
-    68% 5%,
-    86% 12%,
-    99% 5%,
-    97% 24%,
-    100% 36%,
-    97% 59%,
-    99% 80%,
-    88% 90%,
-    83% 83%,
-    56% 100%,
-    41% 92%,
-    20% 96%,
-    15% 85%,
-    0 99%,
-    3% 56%,
-    0 33%
-  );
-}
 /* Paper swallow. Its spine is the hinge for both wings. */
 .guide-trigger {
   position: absolute;
   left: 678px;
-  top: 0;
+  top: 7px;
   width: 244px;
   height: 206px;
   color: #203866;
@@ -587,7 +557,7 @@
 #home.reading-plates:not(.in-flight) #viewport {
   opacity: 0;
 }
-/* The portfolio's IntersectionObserver pauses the three video cards while
+/* The portfolio's IntersectionObserver pauses the video cards while
    they are out of layout and resumes them as the guide flies back. */
 #home.reading-plates:not(.in-flight) #cards {
   display: none;

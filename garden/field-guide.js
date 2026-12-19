@@ -140,17 +140,22 @@ export function mountGuide(layer, pencils) {
     doc.body.classList.contains('paused');
   home.classList.add('with-plates');
   studies.setAttribute('aria-label', '四张观察手稿');
-  studies.innerHTML =
+  studies.innerHTML = `
+    <svg class="cord-notes" viewBox="0 0 810 92" aria-hidden="true">
+      <path d="M7 9 Q394 109 801 0" stroke="#aa9169" stroke-width="2.5"/>
+      <circle cx="7" cy="9" r="6" stroke="none" fill="#b14430"/>
+      <circle cx="801" cy="1" r="6" stroke="none" fill="#b14430"/>
+    </svg>` +
     plates
       .map(
         (plate, i) => `
-    <button type="button" data-plate="${plate.id}" aria-label="请画布精灵带我看${plate.title}" class="loose-page ${['sketch', 'hand-study', 'head-study', 'court-study'][i]}">
-      ${i === 0 ? '<span class="binding"></span>' : ''}
+    <button type="button" data-plate="${plate.id}" aria-label="请画布精灵带我看${plate.title}" class="loose-page">
       ${art(plate)}
       <span class="plate-name"><i>${number(i)}</i>${plate.title}</span>
+      <span class="peg" aria-hidden="true"></span>
     </button>`,
       )
-      .join('') + '<span class="paint-test" aria-hidden="true"></span>';
+      .join('');
   const entries = Array.from(studies.querySelectorAll('[data-plate]'));
   const trigger = doc.createElement('button');
   trigger.className = 'guide-trigger';

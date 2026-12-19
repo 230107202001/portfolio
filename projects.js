@@ -1,4 +1,4 @@
-// One entry per piece. The home canvas features the first three. The index lists every entry.
+// One entry per piece. The home canvas features four pieces. The index lists every entry.
 const projects = [
   {
     id: 'camellia',
@@ -160,6 +160,47 @@ const projects = [
         'flock',
         '九只燕子的间距',
         '沿飞行曲线给每只燕子留出前后距离，再分别错开高度和振翅节奏。掠过花枝时，队伍抬高。进入狭窄的河道，两侧的燕子向中间收拢。',
+      ],
+    ],
+  },
+  {
+    id: 'alice',
+    title: '爱丽丝梦游仙境',
+    english: 'Alice in Wonderland',
+    category: '3D 网页游戏  /  三章冒险与关卡编辑器',
+    repo: 'portfolio/tree/main/works/alice',
+    url: 'works/alice/',
+    action: '开始试玩',
+    game: true,
+    date: '2026.12',
+    description: '跟着兔子邮差追一封信。踩上会移动的花篮，骑青蛙渡过荷塘，再和六秒前的自己一起唤醒钟楼。',
+    note: '一封信穿过三座小世界。每换一处风景，起跳的时机和落脚的方式也跟着变。',
+    subtitle: '从花篮到钟楼',
+    studies: [
+      [
+        'alice-basket',
+        '等一只花篮',
+        '花篮沿细轨来回滑动。站在镜面上，先看它往哪边走，再决定什么时候起跳。',
+      ],
+      [
+        'alice-pond',
+        '荷叶间的弧线',
+        '骑上青蛙，按住空格蓄力。圆点勾出跳跃的弧线，落点变绿时，松手就能跃向下一片荷叶。',
+      ],
+      [
+        'alice-tea',
+        '把茶杯倒满',
+        '茶杯离岸边太低，得先在果酱饼干上重踏一下。茶壶倾斜，茶水注入杯中，杯子便载着邮差升到茶盘的高度。',
+      ],
+      [
+        'alice-echo',
+        '六秒前的自己',
+        '两块踏板要同时踩住。按 T 录下走向第一块踏板的六秒，时间倒回起点，金色分身沿原路出发。这一次，走向另一边。',
+      ],
+      [
+        'alice-clock',
+        '踩着心跳上楼',
+        '钟楼顶端的红心一张一合。先在琴键和邮包间找准落脚点，再等红心鼓起，借这一下跳到最后的高台。',
       ],
     ],
   },

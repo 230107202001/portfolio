@@ -22,8 +22,8 @@
 }
 .film-tools button { min-height: 2.35em; display: inline-flex; align-items: center; gap: .45em; }
 .film-tools button:hover { color: #ffd3c1; }
-.film-clock { color: #fffc; }
-.film-tools button, .film-clock { white-space: nowrap; }
+.film-clock, .film-caption { color: #fffc; }
+.film-tools button, .film-clock, .film-caption { white-space: nowrap; }
 .film-quality { display: flex; align-items: center; gap: .3em; }
 .film-quality button { padding: 0 .65em; color: #fffc; }
 .film-quality button[aria-pressed=true] { background: #ffffff20; color: white; }
