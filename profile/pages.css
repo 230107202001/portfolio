@@ -183,6 +183,7 @@
   background: linear-gradient(#1647d4 0 53%, transparent 53% 100%) top / 1px 7px repeat-y;
 }
 #experience .entry {
+  max-width: 265px;
   height: 76px;
   margin-bottom: 28px;
   display: flex;
@@ -361,60 +362,70 @@
 }
 #experience .slides {
   position: absolute;
-  top: 629px;
-  left: 575px;
-  display: flex;
-  align-items: center;
-  gap: 19px;
+  top: 658px;
+  left: 535px;
+  width: 744px;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 11px;
 }
 #experience .art-project {
-  width: 161px;
+  --turn: -2deg;
   background: #fffef9;
   padding: 6px 6px 7px;
   position: relative;
   transform: rotate(var(--turn));
   z-index: 1;
 }
+#experience .art-project:nth-child(odd) {
+  --turn: 2.5deg;
+}
+#experience .art-project:first-of-type {
+  --turn: -3.7deg;
+}
 #experience .art-project img {
   width: 100%;
-  height: 89px;
+  height: 78px;
   object-fit: cover;
 }
 #experience .art-project .caption {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
+  display: block;
+  text-align: center;
   margin-top: 7px;
-  letter-spacing: 0.035em;
+  white-space: nowrap;
   font: 600 14px/1.4 var(--print);
 }
-#experience .art-project .caption i {
-  font:
-    italic 600 14px/1.2 Georgia,
-    serif;
-  letter-spacing: 0.01em;
-  color: var(--penblue);
-}
 #experience .slides .lab {
-  width: 105px;
+  position: absolute;
+  top: -48px;
+  left: 24px;
   font: 21px/1.5 var(--pencil);
   color: var(--penblue);
-  transform: rotate(-6deg);
-  margin-right: 5px;
-}
-#experience .lab svg {
-  width: 81px;
-  margin: 3px 0 0 20px;
-}
-#experience .art-project .adhesive {
-  width: 61px;
-  height: 17px;
-  left: 50px;
-  top: -7px;
   transform: rotate(-3deg);
 }
-#experience .art-project:nth-child(3) .adhesive {
+#experience .lab svg {
+  position: absolute;
+  top: 12px;
+  left: 100%;
+  margin-left: 11px;
+  width: 65px;
+  transform: rotate(16deg);
+}
+#experience .art-project .adhesive {
+  width: 70px;
+  height: 19px;
+  left: calc(50% - 35px);
+  top: -7px;
+  opacity: 0.97;
+  background-color: #eee1c9;
+  font: italic 600 12px/19px Georgia, serif;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--penblue);
+  transform: rotate(-3deg);
+}
+#experience .art-project:nth-child(odd) .adhesive {
   transform: rotate(4deg);
 }
 #experience .art-project:last-child .adhesive {

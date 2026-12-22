@@ -21,7 +21,7 @@ function clip(p, detail = false) {
       <button class="film-play"></button>
       <span class="film-clock"></span>
       <input class="film-seek" type="range" min="0" max="${duration}" value="0" step="0.01" aria-label="播放进度" disabled>
-      ${p.game ? '<span class="film-caption">概念短片</span>' : `<div class="film-quality" role="group" aria-label="画质">
+      ${p.game ? `<span class="film-caption">${p.id === 'paper' ? '实机渲染' : '概念短片'}</span>` : `<div class="film-quality" role="group" aria-label="画质">
         <button data-size="720" aria-pressed="true">720p</button>
         <button data-size="1080" aria-pressed="false">1080p</button>
         ${p.id === 'swallow' ? '<button data-size="2160" aria-pressed="false">4K</button>' : ''}

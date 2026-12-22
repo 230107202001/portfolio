@@ -69,7 +69,7 @@ const stars = `<svg aria-hidden="true" viewBox="0 0 70 65" fill="none" stroke-li
 const rays = `<svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="#ec523f" stroke-width="3.2" stroke-linecap="round"><path d="M4 38L19 44M14 12L29 28M38 3L40 18"/></svg>`;
 const clip = `<svg aria-hidden="true" class="wire" viewBox="0 0 44 114" stroke-width="4" fill="none" stroke-linecap="round"><defs><linearGradient id="wire"><stop stop-color="#62441d"/><stop offset=".1" stop-color="#f0c771"/><stop offset=".22" stop-color="#c58124"/><stop offset=".38" stop-color="#774b12"/><stop offset=".8" stop-color="#f4d48a"/><stop offset=".93" stop-color="#b47829"/><stop offset="1" stop-color="#815b22"/></linearGradient></defs><path d="M3 24V19a17 17 0 0 1 34 0V88a12.25 12.25 0 0 1-24.5 0V29C12.5 17 28 17 28 29V71" stroke="url(#wire)"/><path d="M3 24V19a17 17 0 0 1 34 0V88a12.25 12.25 0 0 1-24.5 0V29C12.5 17 28 17 28 29V71" stroke="white" opacity=".72" stroke-width=".8" transform="translate(-.65 -.55)"/></svg>`;
 
-function experience() {
+function experience(projects) {
   return `<section id="experience">
 <div class="rail">
 <div class="eyebrow"><i>02</i> Experience</div>
@@ -113,9 +113,15 @@ function experience() {
         </div>
         <div class="slides">
 <div class="lab">个人作品<svg viewBox="0 0 80 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 1Q31 33 76 7M58 4L76 6L68 21"/></svg></div>
-<a href="#camellia" class="art-project noise paperedge" style="--turn:-3.7deg"><i class="adhesive"></i><img alt="" src="assets/light/camellia.webp"><span class="caption"><i>10 月</i>拈花成画</span></a>
-<a href="#skull" class="art-project noise paperedge" style="--turn:2deg"><i class="adhesive"></i><img alt="" src="assets/light/skull.webp"><span class="caption"><i>11 月</i>骨镜</span></a>
-<a href="#swallow" class="art-project noise paperedge" style="--turn:-2deg"><i class="adhesive"></i><img alt="" src="assets/light/swallow.webp"><span class="caption"><i>12 月</i>春庭之外</span></a>
+${projects
+  .map(
+    ({ id, date, title }) => `<a href="#${id}" class="art-project noise paperedge">
+      <time class="adhesive" datetime="${date.replace('.', '-')}">${date}</time>
+      <img alt="" src="assets/light/${id}.webp">
+      <span class="caption">${title}</span>
+    </a>`,
+  )
+  .join('')}
 </div>
 </section>`;
 }
@@ -316,12 +322,12 @@ function fitProfile() {
   root.style.setProperty('--fit-profile', scale);
 }
 
-export function showProfile(key) {
+export function showProfile(key, projects) {
   window.removeEventListener('resize', fitProfile);
   root.replaceChildren();
   root.hidden = true;
   if (!['experience', 'about', 'contact'].includes(key)) return;
-  root.innerHTML = { experience, about, contact }[key]();
+  root.innerHTML = { experience, about, contact }[key](projects);
   if (key === 'experience') mountTimeline(root);
   if (key === 'contact') mountContact(root);
   fitProfile();

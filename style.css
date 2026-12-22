@@ -244,7 +244,7 @@ nav .icon {
 .island {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 148px;
   transform: translate(-50%, -50%);
   text-align: center;
   z-index: 1;
@@ -312,28 +312,44 @@ nav .icon {
   touch-action: none;
 }
 .card-wrap[data-key='camellia'] {
-  left: 44px;
-  top: 14px;
-  width: 442px;
-  --angle: -6deg;
-}
-.card-wrap[data-key='skull'] {
-  right: 43px;
-  top: 29px;
-  width: 475px;
-  --angle: 3.9deg;
-}
-.card-wrap[data-key='swallow'] {
-  right: 49px;
-  bottom: 21px;
-  width: 475px;
+  left: 7px;
+  top: 20px;
+  width: 433px;
   --angle: -5.4deg;
 }
-.card-wrap[data-key='alice'] {
-  left: 40px;
-  bottom: 10px;
-  width: 477px;
+.card-wrap[data-key='skull'] {
+  right: 8px;
+  top: 36px;
+  width: 445px;
   --angle: 4deg;
+}
+.card-wrap[data-key='swallow'] {
+  right: 11px;
+  bottom: 34px;
+  width: 440px;
+  --angle: -5.1deg;
+}
+.card-wrap[data-key='alice'] {
+  left: 6px;
+  bottom: 36px;
+  width: 454px;
+  --angle: 4.5deg;
+}
+.card-wrap[data-key='paper'] {
+  left: 512px;
+  width: 577px;
+  top: 342px;
+  --angle: -2.1deg;
+}
+[data-key='paper'] .game-link .visual { aspect-ratio: 16/9; }
+.card .label time {
+  color: #a13924;
+  font: 600 18px/1.25 'Courier New', monospace;
+  padding: 2px 8px;
+  transform: rotate(-3deg);
+  border: 1.5px solid;
+  border-radius: 3px;
+  margin-left: 9px;
 }
 .card {
   background: #fffdfa;
@@ -545,35 +561,21 @@ nav .icon {
   stroke-width: 1.5;
   fill: none;
 }
-.first-note {
-  left: 515px;
-  top: 84px;
+.track-note {
+  left: 679px;
+  top: 764px;
+  font-size: 25px;
+  color: #36322b;
+  rotate: -3deg;
 }
-.first-note svg {
-  top: 49px;
-  right: 3px;
-  width: 122px;
+.track-note svg {
+  right: 98%;
+  top: -32px;
+  width: 112px;
+  stroke-width: 2.1;
+  color: #294eae;
 }
-.last-note {
-  right: 633px;
-  bottom: 64px;
-}
-.game-note {
-  left: 594px;
-  top: 554px;
-  rotate: 7deg;
-}
-.game-note svg {
-  left: -60px;
-  top: 33px;
-  width: 80px;
-  height: 48px;
-}
-.last-note svg {
-  width: 151px;
-  left: -15px;
-  top: -48px;
-}
+.process-mode .track-note { display: none; }
 .bird {
   position: absolute;
   width: 400px;
@@ -604,30 +606,6 @@ nav .icon {
   50% {
     transform: translate(10px, -9px) rotate(-1deg);
   }
-}
-.petal {
-  position: absolute;
-  width: 64px;
-  height: 33px;
-  left: 506px;
-  top: 374px;
-  background:
-    radial-gradient(ellipse at 65% 120%, #fd9f83, transparent 59%),
-    linear-gradient(135deg, #ee7661, #af1226 43%, #d72528 78%, #fe9f69);
-  border-radius: 91% 9% 91% 9%/60% 18% 82% 40%;
-  transform: rotate(71deg);
-  box-shadow:
-    9px 12px 8px -6px #54290c44,
-    inset 1px 3px 4px #fff4;
-}
-.petal:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: url(assets/grain.svg);
-  opacity: 0.22;
-  mix-blend-mode: overlay;
 }
 .studies {
   position: absolute;
@@ -723,23 +701,8 @@ nav .icon {
   top: 12%;
   pointer-events: none;
 }
-.map span:nth-child(2) {
-  left: 68%;
-  top: 11%;
-  transform: rotate(4deg);
-  background: #cbcbcc;
-}
-.map span:nth-child(3) {
-  top: 59%;
-  left: 63%;
-  width: 26%;
-}
-.map span:nth-child(4) {
-  top: 58%;
-  left: 10%;
-  width: 23%;
-  transform: rotate(5deg);
-}
+.map span { transform: none; aspect-ratio: auto; }
+.map span:last-of-type { background: #d3b196; }
 .map b {
   background: #1648ff06;
   border: 1.8px solid var(--blue);
@@ -749,7 +712,7 @@ nav .icon {
 .map i {
   width: 4.7%;
   aspect-ratio: 1;
-  top: 45.3%;
+  top: 24%;
   left: 47.65%;
   border-radius: 50%;
   background: #b1b1b1;
@@ -1699,3 +1662,21 @@ body.paused #home * {
     font-size: 16px;
   }
 }
+
+.metadata time {
+  font: 500 .97em/1.1 'Helvetica Neue', Arial, sans-serif;
+  margin-right: 1em;
+  padding-right: 1em;
+  border-right: 1px solid #c6c2bc;
+  color: #6c6962;
+}
+.index-link time {
+  margin-left: auto;
+  color: #6c6962;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(13px, 1.16vw, 19px);
+}
+.index-link time + .icon { margin-left: 0; }
+.metadata { white-space: normal; flex-wrap: wrap; row-gap: .35em; }
+.chapter-links { gap: clamp(14px, 2.9vw, 64px); flex-wrap: wrap; }
+.chapter-links a { white-space: nowrap; }

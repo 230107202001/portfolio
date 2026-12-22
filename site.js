@@ -55,31 +55,35 @@ const focusFrame =
     .join('') +
   icon('cursor') +
   '</span>';
+const featured = projects;
+const latest = featured.length - 1;
 const state = {
   x: 0,
   y: 0,
   zoom: 0.6,
   scale: 1,
-  selected: 1,
+  selected: latest,
   paused: reduce.matches,
   process: false,
   tool: 'pointer',
 };
-const keys = ['camellia', 'skull', 'swallow', 'alice'];
-const featured = keys.map((id) => projects.find((p) => p.id === id));
 const gameBadge = `<span class="game-play">
   <svg viewBox="0 0 36 26" aria-hidden="true">
     <path d="M12 4C6 4 5 6 3 13S2 23 5 23c3 0 6-5 7-5h12c1 0 4 5 7 5s4-3 2-10-3-9-9-9Z"/>
     <path d="M8 11h6m-3-3v6m12-2h.3m3.6-3h.3"/>
   </svg>试玩
 </span>`;
+function projectDate(p) {
+  return `<time datetime="${p.date.replace('.', '-')}">${p.date}</time>`;
+}
 function cardLink(p, process) {
   if (process) return '#' + p.id + '/process';
   return p.game ? p.url : '#' + p.id;
 }
 function cardLabel(p, i, process) {
   const label = process ? p.subtitle : p.title;
-  return '<small>' + num(i) + '</small>' + label + icon('ne') + (p.game && !process ? gameBadge : '');
+  const date = i === latest && !process ? projectDate(p) : '';
+  return '<small>' + num(i) + '</small>' + label + icon('ne') + date + (p.game && !process ? gameBadge : '');
 }
 function cardAction(p, process) {
   if (process) return '查看' + p.title + '创作过程';
@@ -132,6 +136,20 @@ function showProcess(value) {
 const clamp = (x, min, max) => Math.min(max, Math.max(min, x));
 const map = $('.map'),
   scope = $('.map b');
+const tiles = cards.map(() => {
+  const tile = document.createElement('span');
+  map.insertBefore(tile, map.querySelector('i'));
+  return tile;
+});
+function mapCard(c, i) {
+  const rect = tiles[i].style;
+  rect.left = 8 + (c.offsetLeft + Number(c.dataset.x || 0)) / 1600 * 83 + '%';
+  rect.top = 6 + (c.offsetTop + Number(c.dataset.y || 0)) / 750 * 88 + '%';
+  rect.width = c.offsetWidth / 1600 * 83 + '%';
+  rect.height = c.offsetHeight / 750 * 88 + '%';
+  rect.rotate = getComputedStyle(c).getPropertyValue('--angle');
+}
+new ResizeObserver(() => cards.forEach(mapCard)).observe(world);
 function boardVisible() {
   return !home.hidden && !home.classList.contains('show-profile');
 }
@@ -169,9 +187,9 @@ function resetBoard(restore) {
       c.removeAttribute('style');
       delete c.dataset.x;
       delete c.dataset.y;
-      $('.map span:nth-child(' + (i + 1) + ')').removeAttribute('style');
+      mapCard(c, i);
     });
-    select(keys.indexOf('skull'));
+    select(latest);
     setTool('pointer');
   }
   paintBoard();
@@ -227,9 +245,7 @@ viewport.addEventListener('pointermove', (e) => {
     c.dataset.y = top - c.offsetTop;
     c.style.setProperty('--shift-x', c.dataset.x + 'px');
     c.style.setProperty('--shift-y', c.dataset.y + 'px');
-    const tile = all('span', map)[cards.indexOf(c)];
-    tile.style.left = 8 + (left / 1600) * 83 + '%';
-    tile.style.top = 6 + (top / 750) * 88 + '%';
+    mapCard(c, cards.indexOf(c));
   } else {
     state.x = g.x + x;
     state.y = g.y + y;
@@ -346,7 +362,7 @@ function detail(p, isProcess) {
         <h1>SELECTED<br>WORKS</h1>
         <div class="folio">${num(i)} <sup>/ ${String(n).padStart(2, '0')}</sup></div>
         <div class="project-title"><h2>${p.title}</h2><i>${p.english}</i></div>
-        <p class="metadata">${p.category}</p>
+        <p class="metadata">${projectDate(p)}${p.category}</p>
         <p class="summary">${isProcess ? p.note : p.description}</p>
         <div class="detail-actions">
           <a class="primary" href="${getURL(p)}"${external}>${p.action} ${icon('ne')}</a>
@@ -361,7 +377,7 @@ function detail(p, isProcess) {
         ${
           isProcess
             ? journal(p)
-            : p.id === 'skull' ? atlasMarkup() : `<div class="screen ${p.id}">${clip(p, true)}</div>`
+            : p.id === 'skull' ? atlasMarkup() : `<div class="screen ${p.id === 'paper' ? 'coaster' : p.id}">${clip(p, true)}</div>`
         }
       </div>
       <footer class="project-foot">
@@ -388,7 +404,7 @@ function info(id) {
         (p) => `<a class="index-link" href="#${p.id}">
       <small>${num(projects.indexOf(p))}</small>
       <img src="${previews[p.id]}" data-cover="${p.id}" alt="">
-      <div><h2>${p.title}</h2><p>${p.category}</p></div>${icon('ne')}
+      <div><h2>${p.title}</h2><p>${p.category}</p></div>${projectDate(p)}${icon('ne')}
     </a>`,
       )
       .join('');
@@ -398,6 +414,7 @@ function info(id) {
     <p>原始模型来自 <a href="https://lifesciencedb.jp/bp3d/"${external}>BodyParts3D © DBCLS</a>，经 <a href="https://github.com/DZLimited/X-Ray-Mirror"${external}>DZLimited / X-Ray-Mirror</a> 和 <a href="${gh}/skull-mirror"${external}>Skull Mirror</a> 整理。颅骨与下颌网格经压缩，用于三维旋转与开合演示。颅骨、脑组织与手骨图重新调整了姿态、透视着色和镜头。改编模型、图像与视频采用 <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/"${external}>CC BY-SA 2.1 JP</a> 许可。</p>
     <h2>拈花成画与春庭之外</h2><p>山茶与线稿由作品集版本的三维花瓣模型生成。《春庭之外》首页封面按原速节选，详情保留完整短片。蓝色纸燕和场景分镜来自原项目，米色折纸燕为画布装饰模型。</p>
     <h2>爱丽丝梦游仙境</h2><p>城堡动态封面是用生成式工具制作的概念短片。关卡手记中的画面来自游戏实机，三维场景和编辑器使用 Three.js 构建。</p>
+    <h2>纸上世界</h2><p>动态封面由游戏里的三维工具房、列车和一条用于循环演示的闭合轨道渲染。创作手记来自实际试车。场景使用 Three.js，画本与工作台背景由图像生成工具制作，手写字体采用 Long Cang 和 Zhi Mang Xing。</p>
     <h2>字体</h2><p>Noto Serif SC · LXGW WenKai Mono TC · Bodoni Moda · Anton。字体随附 SIL Open Font License。</p></div>`;
   }
   return `<div class="info ${id}"><a class="back" href="#works">${icon('left')} 返回画布</a><div class="info-title"><h1>${en}</h1><span>${cn}</span></div><section>${html}</section></div>`;
@@ -410,7 +427,7 @@ let leaveAtlas;
 function openProfile(key) {
   if (key === activeProfile) return;
   activeProfile = key;
-  showProfile(key);
+  showProfile(key, projects);
 }
 function route() {
   const [key, mode] = location.hash.slice(1).split('/');

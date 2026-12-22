@@ -1,4 +1,4 @@
-// One entry per piece. The home canvas features four pieces. The index lists every entry.
+// One entry per piece. The canvas, index and project timeline share this sequence.
 const projects = [
   {
     id: 'camellia',
@@ -201,6 +201,47 @@ const projects = [
         'alice-clock',
         '踩着心跳上楼',
         '钟楼顶端的红心一张一合。先在琴键和邮包间找准落脚点，再等红心鼓起，借这一下跳到最后的高台。',
+      ],
+    ],
+  },
+  {
+    id: 'paper',
+    title: '纸上世界',
+    english: 'Paper World',
+    category: '3D 轨道工坊  /  物理模拟游戏',
+    repo: 'portfolio/tree/main/works/paper',
+    url: 'works/paper/',
+    action: '画轨道，去试车',
+    game: true,
+    date: '2027.01',
+    description: '在方格纸上画一段过山车，让它绕过螺丝，爬上书脊。坐进第一排试跑，看看列车能不能靠上一个下坡的惯性，越过下一个坡顶。',
+    note: '我想让纸上的一笔有重量。先把画线变成两根钢轨，再坐到车头，用身体的朝向去读每一个弯。',
+    subtitle: '从落笔到发车',
+    studies: [
+      [
+        'paper-plan',
+        '一笔，两根钢轨',
+        '先画出中心线，再沿着行进方向找出每一对车轮的位置。内外轨在同一处落枕，拐急弯也能对齐。',
+      ],
+      [
+        'paper-room',
+        '桌上的游乐场',
+        '把折尺、笔筒和螺母留在桌边。镜头降到车厢的高度，一支铅笔就有了塔楼的尺度。',
+      ],
+      [
+        'paper-seat',
+        '坐到第一排',
+        '把机位放在左座的安全压杆后面。眼前的指针跟着速度摆，远处的工具墙略微虚化，让下一段弯道始终清楚。',
+      ],
+      [
+        'paper-test',
+        '过弯时的推力',
+        '同样是十米每秒，弯急一点，侧向载荷就会增大。每秒推进 120 步，逐节记录三辆车的受力，找出最先越过游戏限值的那一节。',
+      ],
+      [
+        'paper-night',
+        '灯下的坡顶',
+        '窗格把白昼切成几块明暗不同的纸面。到了夜里，只留一盏工作灯照亮转弯处，车头的红漆和黄铜边先后掠过光斑。',
       ],
     ],
   },

@@ -1,0 +1,79 @@
+/* Small, staggered paper edges beside the stitched structure handbook. */
+#draft #kitTab{top:14%;font-size:clamp(15px,min(1.52cqw,2.44vh),24px);transform:rotate(-2deg)}
+#labMenu{margin-top:1.36em;display:grid;gap:.19em}
+#draft #labMenu button{--tab:#235e61;position:relative;justify-content:flex-start;gap:.35em;
+  background:linear-gradient(90deg,#5220001b,transparent 28%),var(--grain),#fff0ce;
+  color:#3d2b1e;border-left:.29em solid var(--tab);box-shadow:0 1px #b69567,1px 3px 5px #431d0870;
+  padding:.36em .44em .32em .45em;font-size:.94em;width:6.52em;transition:transform .18s}
+#labMenu button svg{color:var(--tab);width:1.15em;height:1.15em}
+#draft #labMenu button:nth-child(1){--tab:#228154;transform:rotate(1deg)}
+#draft #labMenu button:nth-child(2){--tab:#b95b22;transform:rotate(-1deg)}
+#draft #labMenu button:nth-child(3){--tab:#355d81;transform:rotate(2deg)}
+#draft #labMenu button:nth-child(4){--tab:#85629a;transform:rotate(-1deg)}
+#draft #labMenu button:nth-child(5){--tab:#146960;transform:rotate(1deg)}
+#draft #labMenu button:nth-child(6){--tab:#b03720;transform:rotate(-1deg)}
+#draft #labMenu button:hover{transform:translateX(.36em) rotate(1deg);color:var(--tab)}
+#draft #eBuild{margin-top:.66em;font-size:.88em}
+#draft.labOpen #kitTab{display:none}
+#draft #labBook{position:absolute;top:49.6%;left:1.55%;transform:translateY(-50%) rotate(-.85deg);
+  width:clamp(240px,min(23cqw,37vh),337px);max-height:72%;overflow:auto;scrollbar-width:thin;
+  color:#433326;background:linear-gradient(90deg,#8c5c3538 0,transparent 5%),var(--grain),#fff2d4;
+  font-size:clamp(18px,min(1.65cqw,2.55vh),26px);padding:.55em .8em .8em 1em;
+  box-shadow:-4px 1px #deb88a,-8px 1px #8e432a,0 4px #c7a880,-3px 7px #86331d,1px 9px 18px #3f1b0e8c;z-index:3}
+#labBook header{display:flex;justify-content:space-between;align-items:center;padding-bottom:.27em;border-bottom:2px solid #74432166;margin-bottom:.3em}
+#labBook h2{margin:0;color:#184c4a;font:1.48em/1.05 brush,serif}
+#draft #lClose{font:1.15em/1 ink;padding:.12em .24em}
+#labBook p,#labBook small,#lNote,#lCoverage{font:clamp(13px,.99cqw,16px)/1.6 'Kaiti SC','PingFang SC',serif;margin:.52em 0 .1em}
+#labBook small{font-size:12px;display:block;color:#70604b}
+#lNote,#lCoverage{display:block;white-space:pre-line;color:#105955}
+#lNote:not(:empty){border-top:1px dashed #855d369c;padding-top:.5em}
+#lNote[data-risk=true]{color:var(--red)}
+#labBook .lRow{display:flex;align-items:center;justify-content:space-between;gap:.06em;margin:.22em 0}
+#draft .lRow button{font-size:.86em;padding:.15em .28em}
+#lColors{background:repeating-linear-gradient(to bottom,#613b2096,#cc965d99 25%),#683b24;box-shadow:inset 1px 2px 5px #3f1d07af;border:4px ridge #b88147;padding:.27em .36em;margin:.56em 0}
+#draft #lColors button{width:95%;transition:transform .2s;margin:.2em 0}
+#lColors canvas{width:100%;filter:drop-shadow(1px 3px 2px #321400b0)}
+#draft #lColors [aria-pressed=true],#draft #lColors button:hover{transform:translateX(.76em) rotate(-1deg)}
+#lEraser{background:linear-gradient(90deg,#db9b8b 29%,#ead8ad 29%);box-shadow:1px 3px 3px #421f0a5c;border-radius:3px}
+#lClear{text-decoration:underline;text-underline-offset:4px}
+#lApply,#draft #labBook .lAlt{width:100%;padding:.25em .35em;font-size:1em;margin-top:.52em;outline:1px solid;outline-offset:-4px;border:1px solid #b28551;color:#8e371e}
+#draft #lApply{color:#fff1cf;background:var(--grain),#175651;border-color:#154443;padding:.32em}
+#draft #lApply:hover{background-color:#853522}
+#draft .paperAtlas{width:100%;height:auto;stroke-width:1.3}
+#labBook label{display:flex;align-items:center;gap:.4em;font-size:.9em;margin:.63em 0;color:#164b4c}
+#labBook label output{font:600 .78em monospace;min-width:3.25em;text-align:right}
+#labBook input{min-width:0;width:1em;flex:1;accent-color:#a63621;cursor:ew-resize}
+#labBook .sketchGrid{display:grid;grid-template-columns:1fr 1fr;gap:.16em 0;padding:.25em 0}
+#draft .sketchGrid button{border-bottom:1px dashed #9c683e5c;padding:.32em .12em;font-size:.94em;letter-spacing:.05em}
+#draft #labBook :is(.lRow,.sketchGrid) [aria-pressed=true]{color:#9c2f19;background:#dfa15629;box-shadow:inset 0 -2px #ac3823}
+#draft #lParts button{justify-content:flex-start;gap:.25em;font-size:.84em}
+#draft #lParts svg{width:1.63em;height:1.5em;stroke-width:1.45;color:#194f55}
+#lTable td,#lCompare th{text-align:right;padding:.18em .1em}
+#lCompare table{width:100%;font:clamp(12px,.94cqw,15px)/1.43 'Kaiti SC','PingFang SC',serif;border-collapse:collapse}
+#lCompare th{color:#784d33;font-weight:normal;border-bottom:1px dashed #92633299}
+#lCompare tr>:first-child{text-align:left}
+#lTable td:last-child{color:#0f5857;font-weight:600}
+#lTable tr.focus{background:#f3d99891}
+#lProgress{height:3px;background:linear-gradient(to right,#11635c var(--fill),#b6803f38 var(--fill));margin:.44em 0}
+#draft.previewing #eRide{color:#15534d}
+#draft #kitTab [data-lab=outside][aria-pressed=true]{background-color:#c8e0d5}
+@media(prefers-reduced-motion:no-preference){#labBook{animation:leaf .18s ease-out}}
+@media(max-height:690px){
+  #draft #kitTab{top:15.5%}
+  #draft #eParts canvas{display:none}
+  #draft #labBook{max-height:68%}
+}
+#draft.previewing #eMeter:disabled{opacity:1}
+#draft.previewing #eMeter span{font-size:.94em}
+#draft.previewing #eMeter small{letter-spacing:.08em}
+#draft #labBook:has(#lCompare:not([hidden])){max-height:75%}
+#draft #labBook:has(#lCompare:not([hidden])) #lStrategy{display:none}
+#labBook:has(#lCompare:not([hidden])) header{position:sticky;top:-.55em;background:var(--grain),#fff2d4}
+#draft #labBook #lApply:focus-visible{outline-offset:-3px}
+#draft #labBook #lApply:enabled:hover{color:#fff2d4}
+@media(max-height:790px){
+  #draft #labBook .sketchGrid button{padding-block:.18em}
+  #draft #labBook #lGoals{padding-block:.1em}
+  #draft #labBook #lTable td{padding-block:.06em}
+  #draft #labBook p{line-height:1.47}
+}

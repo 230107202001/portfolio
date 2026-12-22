@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>纸上世界 · 微缩工具房</title>
+  <meta name="description" content="在画纸上搭一段立体过山车。调整坡度，添加回环，坐到前排，看列车能否抵达终点。">
+  <meta name="theme-color" content="#70432b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23fff0d1'/%3E%3Cpath d='M2 23C17 23 29 8 16 8S15 23 30 23' fill='none' stroke='%23ad321d' stroke-width='3'/%3E%3C/svg%3E">
+  <script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>
+  <link rel="modulepreload" href="vendor/three.js">
+  <link rel="modulepreload" href="game.js">
+  <link rel="preload" as="font" href="assets/longcang.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/zhimangxing.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="incidents.css">
+</head>
+<body data-start="edit" class="loading">
+<div id="startup" role="status">
+  <div><strong>纸上世界</strong>
+    <p>正在搭建微缩工具房…</p>
+    <noscript>请在桌面浏览器中开启 JavaScript。</noscript>
+    <a href="../../#paper">回到作品集</a>
+  </div>
+</div>
+<main id="desk" aria-label="纸上世界画本">
+ <img id="sheet" loading="lazy" decoding="async" src="assets/desk.jpg" alt="" draggable="false">
+ <img id="bench" loading="lazy" decoding="async" src="assets/workbench.jpg" alt="" draggable="false">
+ <div id="signature">
+   <div class="serial">Nº 01　/　微 缩 工 具 房</div>
+   <h1>纸上世界</h1>
+   <svg width="300" height="19" viewBox="0 0 300 19"><path d="M3 14 Q112 1 295 9 Q183 4 43 15 M14 12 Q152 0 244 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+ </div>
+ <canvas id="drawing" width="3172" height="1984" aria-label="直接在纸面按住鼠标画一笔"></canvas>
+ <canvas id="nib" width="532" height="110" hidden></canvas>
+ <button id="miniature" aria-label="点列车上车"><canvas id="toy" width="930" height="920"></canvas></button>
+ <canvas id="marks" width="3172" height="1984" aria-hidden="true"></canvas>
+ <div id="hazard" hidden aria-hidden="true">
+  <svg viewBox="-34 -34 68 68"><path d="M-19 -14C-7 -26 20 -24 22 -4S6 23 -12 19 -28 -3 -11 -18M-18 12Q-3 25 16 14M14 14Q33 40 22 60"/></svg>
+  <span></span>
+ </div>
+ <div id="annotation" aria-hidden="true">
+   <svg width="102" height="61" viewBox="0 0 102 61"><path d="M97 10Q55 -1 13 53L32 48M13 53L14 33M90 9Q55 5 17 50" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <span>点列车出发</span>
+ </div>
+ <button id="prediction" aria-expanded="false"><span id="seal">试车预判</span><span id="estimate"></span><small>查看受力 ↗</small></button>
+ <div id="topTools">
+   <button class="expand" title="全屏 F" aria-label="全屏"></button>
+   <button id="sound" aria-label="开启声音" aria-pressed="false" title="开启声音">
+    <svg viewBox="0 0 46 40" aria-hidden="true"><path d="M5 15 12 15 23 5 23 35 12 25 5 25 5 15M12 16 12 24 M15 13 15 26 M18 12 18 28"/><path class="on" d="M29 13 Q35 19 29 27 M34 7 Q46 19 35 32"/><path class="off" d="M30 15 40 25M40 14 30 25"/></svg>
+   </button>
+   <button id="help">怎么玩<span>?</span></button>
+ </div>
+ <button id="openEditor" title="右键拖动也可以转动画纸"><svg viewBox="0 0 32 32"><path d="M4 9l12-6 12 6v14l-12 6-12-6zM4 9l12 6 12-6M16 15v14"/></svg>三维改轨 <small>转动画纸　·　分段续画</small></button>
+ <button id="rubber" title="擦掉这一笔" aria-label="擦掉这一笔"></button>
+ <div id="pens" aria-label="选支笔">
+   <button id="rail" aria-pressed="true" aria-label="画轨道"><canvas></canvas></button>
+   <button id="boat" aria-pressed="false" aria-label="画纸船"><canvas></canvas></button>
+   <button id="wind" aria-pressed="false" aria-label="画风向"><canvas></canvas></button>
+ </div>
+ <div id="memo">
+   <p id="line" role="status">落笔是起点，收笔是终点</p>
+   <div class="marks"><button id="extendDesk" title="在三维画板上继续这条轨道">接着画</button><button id="grade">↕ 调高度</button><button id="undo" disabled>↶ 撤销</button><button id="erase">擦掉</button><button id="example">恢复示例</button></div>
+ </div>
+ <button id="stub" aria-label="检票上车">
+   <div class="ticket">
+    <div class="ticketText">
+     <div class="station"><b id="stationName">工 具 房</b>　<span>·</span>　单 程</div>
+     <div id="board">乘车券</div>
+     <div id="train">ROLLER COASTER</div>
+    </div>
+    <div id="perf"><svg viewBox="0 0 44 44"><path d="m9 22 25 0m-10 -10 10 10-10 10"/></svg><span id="number">0061</span></div>
+   </div>
+ </button>
+</main>
+<section id="draft" hidden aria-label="三维轨道画板">
+  <canvas id="editGlass" aria-label="旋转、绘制与编辑三维轨道"></canvas>
+  <div class="editTop">
+    <button id="eClose" class="slip"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg>工作台</button>
+    <div class="ePens slip" role="group" aria-label="轨道工具">
+      <button data-edit="move" title="拖动轨道改变平面位置"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3"/></svg>调位置</button>
+      <button data-edit="height" title="按住 Shift 也能调坡高"><svg viewBox="0 0 24 24"><path d="M3 20c8 0 8-16 18-16M6 13V3m-3 3 3-3 3 3M16 20v-7m-3 4 3 3 3-3"/></svg>调高度</button>
+      <button data-edit="extend" title="从起点或终点向外画"><svg viewBox="0 0 24 24"><path d="M2 19c7 0 6-12 13-12M18 3v8m-4-4h8"/><circle cx="4" cy="18" r="2"/></svg>接着画</button>
+      <button data-edit="patch" title="从轨道画回轨道，替换两点间的线"><svg viewBox="0 0 24 24"><path d="M3 16C4 1 19 1 21 16M7 18h2m4 0h2"/><circle cx="3" cy="18" r="2"/><circle cx="21" cy="18" r="2"/></svg>局部重画</button>
+      <button data-edit="draw" title="画出新线路后替换整条轨道，可撤销"><svg viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21l-6 1zM4 16l4 4M14 5l5 5M14 21h8"/></svg>另画一条</button>
+    </div>
+    <div class="eUndo slip">
+      <button id="eUndo" aria-label="撤销" title="撤销  ⌘ Z"><svg viewBox="0 0 24 24"><path d="M4 10h10c9 0 8 10 1 10H9M9 4l-6 6 6 6"/></svg></button>
+      <button id="eRedo" aria-label="重做" title="重做  ⇧ ⌘ Z"><svg viewBox="0 0 24 24"><path d="M20 10H10c-9 0-8 10-1 10h6M15 4l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div id="kitTab">
+    <button id="eParts" aria-expanded="false" aria-controls="partsBook"><canvas aria-hidden="true"></canvas><span>结构手册</span></button>
+    <nav id="labMenu" aria-label="轨道实验">
+      <button data-lab="color"><svg viewBox="0 0 24 24"><path d="M3 19l3-7L17 1l5 5L11 17l-8 2Zm3-7 5 5m3-13 5 5M3 22h17"/></svg>彩铅盒</button>
+      <button data-lab="mechanical"><svg viewBox="0 0 24 24"><path d="M10 2h4l1 3 3 1 3 4-2 2 1 3-2 4-4 1v2h-4l-1-3-4-1-2-4 2-3-1-3 3-3h2z"/><circle cx="12" cy="12" r="4"/></svg>机械盒</button>
+      <button data-lab="outside"><svg viewBox="0 0 24 24"><path d="M2 9l11-5 9 5-11 5L2 9zm2 2v7m16-7v7m-9-4v7"/></svg>越出画纸</button>
+      <button data-lab="paper"><svg viewBox="0 0 24 24"><path d="M2 8l10 3 9-7-1 12-9 6-9-3zM11 13v2m0 3v1"/></svg>折纸</button>
+      <button data-lab="search"><svg viewBox="0 0 24 24"><path d="M4 4v16h17M6 14l5-6 5 4 5-9M5 18q5-9 11-3l5-5" /></svg>智能试算</button>
+      <button data-lab="failure"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7M12 7v6m0 3v.5"/></svg>事故实验</button>
+    </nav>
+    <button id="eBuild" class="slip" title="沿笔迹重新搭建轨道"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7M10 8l6 4-6 4Z"/></svg><span>重放搭建</span></button>
+  </div>
+  <aside id="labBook" hidden aria-label="轨道实验手记">
+    <header><h2 id="lTitle"></h2><button id="lClose" aria-label="收起实验手记" title="收起 Esc">×</button></header>
+    <div data-page="color" hidden>
+      <div class="pencilCase" id="lColors"></div>
+      <div class="lRow"><button id="lEraser" data-pen="erase">橡皮擦</button><button id="lClear">清除全部颜色</button></div>
+      <p id="lPaintTip"></p>
+      <output id="lCoverage"></output>
+    </div>
+    <div data-page="mechanical" hidden>
+      <div id="lParts" class="sketchGrid"></div>
+      <div class="lRow"><button data-mount="sample">单件样轨</button><button data-mount="end">接到终点</button><button id="lMirror">换向</button></div>
+      <p id="lPartTip"></p>
+    </div>
+    <div data-page="outside" hidden>
+      <svg class="paperAtlas" viewBox="0 0 260 134" aria-label="跨过画纸与书堆的示意图">
+        <path stroke="#bc9e6c" d="M54 25L175 7l51 66L73 103z" fill="#ffefcd"/>
+        <path stroke="#9bb1a6" d="M59 35l124-20M62 46l130-20M66 59l135-22M69 75l141-25M72 88l146-25M71 22l22 77m-2-80 25 75m-4-78 28 73m-9-76 33 73m-12-75 35 71"/>
+        <g stroke="#185962" fill="#f6d990"><path d="M17 99l39-7 16 15v11l-41 7-14-17zm0 0 14 17 41-9m-41 9v9M174 88l40-11 27 15v10l-42 12-25-17zm0 0 25 16 42-12m-42 12v10"/>
+        <path d="M111 107v12q14 7 28-2v-13"/><ellipse cx="125" cy="106" rx="14" ry="5"/></g>
+        <path d="M119 47Q58 27 36 70C11 125 104 97 156 87s64-59 10-46" stroke="#ba4124" stroke-width="3"/>
+        <path d="M176 35l-12 6 12 5" stroke="#ba4124" stroke-width="3"/>
+      </svg>
+      <p>把画笔带到木桌上。轨道会沿书堆和线轴抬升，经过笔筒和漆罐时记得绕开。</p>
+      <button class="lAlt" id="lShelf">试试「书脊快线」 ↗</button>
+      <button class="lAlt" id="lWide">铺开木桌</button>
+    </div>
+    <div data-page="paper" hidden>
+      <p>选一边把纸抬起来，红色虚线是折痕。试跑前可以先看坡度对速度的影响。</p>
+      <div class="lRow"><button data-edge="west">左边</button><button data-edge="east">右边</button><button data-edge="north">后边</button><button data-edge="south">前边</button></div>
+      <label>折痕<input type="range" id="lCrease" step="1"><output for="lCrease"></output></label>
+      <label>折角<input type="range" id="lAngle" min="0" max="40" step="1"><output for="lAngle"></output></label>
+      <button class="lAlt" id="lFlat">把纸展平</button>
+    </div>
+    <div data-page="search" hidden>
+      <div class="sketchGrid" id="lGoals">
+        <button data-goal="pass">保通关</button><button data-goal="thrill">更刺激</button>
+        <button data-goal="comfort">更平稳</button><button data-goal="cost">省材料</button>
+      </div>
+      <p id="lStrategy">在本机逐条试跑候选轨道，调整坡高和彩铅段。保留两端和你画出的平面走向。</p>
+      <button class="lAlt" id="lRun">开始试算</button>
+      <div id="lCompare" hidden>
+        <div id="lProgress"></div>
+        <table><thead><tr><th>试车记录</th><th>原稿</th><th>新稿</th></tr></thead><tbody id="lTable"></tbody></table>
+        <small>本地进化搜索 · 分数和用料仅供游戏内比较</small>
+      </div>
+    </div>
+    <div data-page="failure" hidden>
+      <div id="lCases" class="sketchGrid"></div>
+      <p id="lCaseTip"></p>
+      <p>试跑后点「慢放回看」，拖动纸条上的指针，观察出事前后。回画板后试试用彩铅修好它。</p>
+    </div>
+    <output id="lNote" aria-live="polite"></output>
+    <button id="lApply" hidden>采用方案</button>
+  </aside>
+  <aside id="partsBook" class="slip" aria-label="过山车结构手册" hidden>
+    <header><h2>结构手册</h2><button id="pMix">三段连乘</button><button id="pCancel" aria-label="合上手册">×</button></header>
+    <div class="figures" role="group" aria-label="选择结构">
+      <button data-kind="loop"><canvas></canvas><span><small>01</small>立式回环</span></button>
+      <button data-kind="helix"><canvas></canvas><span><small>02</small>螺旋线</span></button>
+      <button data-kind="roll"><canvas></canvas><span><small>03</small>桶滚翻转</span></button>
+    </div>
+    <div class="specs">
+      <div class="choices" id="pWhere" aria-label="接入位置">
+        <button data-where="end">接终点</button><button data-where="start">接起点</button><button data-where="sample">单独示例</button>
+      </div>
+      <div class="choices" id="pSize"><span>尺寸</span><button data-size=".85">小</button><button data-size="1">中</button><button data-size="1.15">大</button></div>
+      <div class="choices"><button id="pMirror">左右镜像</button><button id="pDown" hidden>向下盘旋</button></div>
+    </div>
+    <output id="pInfo" aria-live="polite"></output>
+    <button id="pApply">装到轨道上</button>
+  </aside>
+  <div class="eAngles slip">
+    <button id="eHome" title="恢复立体视角和缩放"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10"/></svg>复位</button>
+    <button id="eTop" title="从正上方绘制轨道">俯视</button>
+    <button id="eSide" title="从侧面调整高度">侧视</button>
+    <div><button id="eIn" title="放大">+</button><button id="eOut" title="缩小">−</button></div>
+    <output id="eZoom"></output>
+  </div>
+  <div class="editBottom">
+    <button class="slip" id="eMeter" title="打开或收起试车预判 M"><small>全 长　/　试 车 预 判</small><span><strong id="eLength"></strong><b id="eForecast"></b> ↗</span></button>
+    <div id="eGuide" class="slip"><span id="eHint" role="status"></span><small>右键旋转　·　滚轮缩放　·　空格拖动平移</small></div>
+    <button id="eRide" class="slip">上车试跑 <svg viewBox="0 0 24 24"><path d="M3 12h18M13 4l8 8-8 8"/></svg></button>
+  </div>
+</section>
+<section id="trip" aria-label="进入画中" hidden>
+ <canvas id="world" aria-label="第一视角乘车或划船"></canvas>
+ <div id="pass">
+  <button id="return">← 回到画本</button><span id="tally"></span>
+  <canvas id="route" width="312" height="128" aria-label="当前所在位置"></canvas>
+  <span id="speed"></span>
+  <div id="daylight" role="group" aria-label="工具房灯光" title="切换工具房灯光 L">
+    <button data-light="morning" aria-pressed="false">清晨</button>
+    <button data-light="afternoon" aria-pressed="true">午后</button>
+    <button data-light="night" aria-pressed="false">夜灯</button>
+  </div>
+ </div>
+ <button id="unfold" title="试车记录 M" hidden>试车记录 ‹</button>
+ <div id="lecture"><button class="expand" title="全屏 F" aria-label="全屏"></button><button id="follow" title="切换跟车 C">侧面跟车</button><button id="view" title="切换全景 V">看全景</button><button id="hold" title="暂停或继续 P">暂停</button><button id="again" title="重来 R">重来</button></div>
+ <div id="endNote" hidden role="status"><h2></h2><p></p><div><button id="revise">改轨道</button><button id="repeat">再跑一趟</button></div></div>
+ <div id="notice" role="status"></div>
+</section>
+<aside id="record" aria-label="力学试车记录" hidden>
+ <div id="recordBody">
+  <div class="labTop"><h2>试车记录</h2><i id="feed">全程预演</i><button id="fold" aria-label="收起记录" title="收起 M">×</button></div>
+  <div id="conclusion" role="status"><b id="verdict"></b><span id="distance"></span></div>
+  <div id="reason"></div>
+  <div class="osc">
+   <div class="sectionTitle"><strong>全程曲线</strong><span><i></i>高度 m　<i></i>速度 m/s</span></div>
+   <canvas id="chart" width="648" height="208" aria-label="全程高度及速度随里程变化"></canvas>
+   <div id="legend"><span id="legendText"></span><span id="elapsed"></span></div>
+  </div>
+  <div id="controls">
+    <div class="sectionTitle"><strong>试车条件</strong><button id="factory">恢复参数</button></div>
+    <label>牵引速度<input type="range" id="chain" min="2" max="10" step=".5"><output for="chain"></output></label>
+    <label>限速设定<input type="range" id="limit" min="6" max="13" step=".5"><output for="limit"></output></label>
+    <label>整列质量<input type="range" id="mass" min="480" max="1320" step="60"><output for="mass"></output></label>
+    <label>滚阻系数<input type="range" id="roll" min=".004" max=".036" step=".002"><output for="roll"></output></label>
+    <label id="assistBox" hidden><input type="checkbox" id="assist" checked>特殊段动力辅助 <small>牵引与控速</small></label>
+    <button id="trial" hidden></button>
+    <div class="sectionTitle examples"><strong>换条轨道</strong><span>可撤销</span></div>
+    <div class="routes"><button id="classic">工作台</button><button id="twin">双峰</button><button id="drop">急弯谷</button></div>
+    <button id="launch">上车试跑　→</button>
+  </div>
+  <div id="live">
+    <div class="dataStrip"><div><small>速度 m/s</small><b id="velocity"></b></div><div><small>高度 m</small><b id="elev"></b></div><div><small>坡角 °</small><b id="incline"></b></div></div>
+    <div class="sectionTitle"><strong>整列沿轨受力</strong><span id="phase"></span></div>
+    <div id="forces"></div>
+    <div id="resultant"><span>沿轨合力</span><b id="net"></b><span id="acceleration"></span></div>
+    <div class="sectionTitle"><strong>头车受力</strong><span id="normal"></span></div>
+    <canvas id="plate" width="616" height="290" aria-label="头车受力侧视图"></canvas>
+    <div class="caption">侧视投影 · 沿轨箭头含车厢间作用力</div>
+  </div>
+  <div id="gStats">
+   <div class="sectionTitle"><strong id="loadTitle">全列载荷</strong><span id="watch">三节取极值 / 游戏限值</span></div>
+   <div id="gages"></div>
+  </div>
+  <div class="recordFoot"><span id="conditions"></span><button id="explain">计算说明 ↗</button></div>
+ </div>
+</aside>
+<dialog id="physicsHelp">
+ <button id="doneHelp" aria-label="关闭">×</button>
+ <h2>读懂试车记录</h2>
+ <p><b>沿轨怎么跑</b>　三节等质量车厢沿轨相隔 2 米。每节按自己的坡度计算重力分量，加上牵引，扣除滚动阻力、风阻和制动力，整列合力除以总质量就是沿轨加速度。</p>
+ <p><b>动力从哪里来</b>　普通牵引力上限 9.3 kN。在第一个明显坡顶脱钩，无明显坡时仅起步牵引。限速器只制动。按住空格会中断牵引并制动。</p>
+ <p><b>特殊段</b>　开启动力辅助时，任一车厢进入手册结构即可获得最高 14.5 kN 牵引和自动制动。目标速度为牵引速度加 1.5 m/s，控制在 4 至 7 m/s。关掉辅助，脱钩后靠惯性和重力通过。空格制动优先。</p>
+ <p><b>轮组与乘坐载荷</b>　按车厢当前姿态投影重力和曲线加速度。倒置时法向翻转，负值由夹轨轮承担。普通段极限为 +4.0、−1.5 或侧向 2.1 g。磁吸段内的车厢负向和侧向游戏限值放宽到 −3.0 和 3.7 g。</p>
+ <p><b>判定</b>　预测从当前状态按每秒 120 步推算，假设保持当前刹车操作。同高交叉会撞轨，车站最多吸收 10.5 m/s 的进站速度。通过断轨时，起跳速度不足 8.7 m/s 会落空。途中停住或 90 秒未抵达则中止。图中距离取头车里程，红圈标出预计出问题的车厢所在处。</p>
+ <p>g = 9.81 m/s²，滚阻按 μmg 估算，风阻取 0.72v² N。模型未模拟车架应力、连接器冲击或乘员差异。仪表使用等效的全尺寸米制单位，微缩比例只用于视觉。参数和阈值仅用于游戏。</p>
+</dialog>
+<dialog id="instructions">
+ <button id="close" aria-label="合上说明">×</button>
+ <h2>写在扉页</h2>
+ <p><b>红笔</b>　在方格纸上画一笔，可以绕弯、折返。落笔和收笔分别是起点和终点。松手后车票会印上新长度。短于 1.1 米的线保留在纸上，从红点接着画就行。</p>
+ <p><b>桌面实验</b>　画板左边可选彩铅、机械、桌面越界、折纸、智能试算或事故样轨。试算和折纸可先预览，再决定是否采用。发生事故后可回看最后一段行程。</p>
+ <p><b>三维改轨</b>　右键拖动旋转，滚轮缩放，按空格拖动平移。点「调位置」拖动任一段，按住 Shift 上下拖动修改坡高。</p>
+ <p><b>结构手册</b>　在三维画板上选择回环、螺旋或桶滚，从任一端接入，或直接试用单独示例。点「重放搭建」可再次观看。左下角的试车预判可关闭特殊段动力辅助。</p>
+ <p><b>分段画线</b>　选「接着画」从任意端点拉出新线。选「局部重画」从轨道上起笔，画回另一处松手，只替换两点之间。按 Esc 可取消。</p>
+ <p><b>调高度</b>　点击「调高度」再上下拖动轨道，或按住 Shift 拖动。点试车预判查看受力，点车票上车。空格刹车，C 跟车。</p>
+ <p><b>蓝笔</b>　在湖水里一笔勾出小船。细长船滑得远，短宽船转得快。点船出发，用 WASD 或方向键去碰三只浮铃。</p>
+ <p><b>绿笔</b>　划一条线给船添风，线越长风越大。选绿笔再点橡皮，可以把风擦掉。</p>
+ <p>在画中拖动鼠标环顾，C 侧面跟车，V 看全景，滚轮调远近。乘车时按 L 切换光线。P 暂停，R 重来，Esc 回画本。按 F 全屏，M 开合试车记录。纸面上可用 ⌘ Z 或 Ctrl Z 撤销。</p>
+ <form method="dialog"><button>翻回画本 ↗</button></form>
+</dialog>
+<script type="module">
+  const startup=document.getElementById('startup');
+  try {
+    await import('./game.js');
+    document.body.classList.remove('loading');
+    startup.remove();
+  } catch (error) {
+    console.error(error);
+    startup.querySelector('p').textContent = /WebGL/i.test(error.message)
+      ? '请使用支持 WebGL 2 的桌面浏览器，并启用图形加速。'
+      : '画板载入失败，请检查网络连接后刷新。';
+    const retry=document.createElement('button');
+    retry.textContent='重新载入';
+    retry.addEventListener('click',()=>location.reload());
+    startup.querySelector('p').after(retry);
+  }
+</script>
+</body>
+</html>

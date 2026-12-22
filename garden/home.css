@@ -276,7 +276,7 @@
   pointer-events: auto;
 }
 .with-plates .studies {
-  inset: -274px auto auto 690px;
+  inset: -274px auto auto 646px;
   width: 691px;
   height: 196px;
   transform-origin: 50% 100%;
@@ -474,8 +474,9 @@
 /* Paper swallow. Its spine is the hinge for both wings. */
 .guide-trigger {
   position: absolute;
-  left: 678px;
-  top: 7px;
+  left: 1355px;
+  top: -225px;
+  scale: .79;
   width: 244px;
   height: 206px;
   color: #203866;
